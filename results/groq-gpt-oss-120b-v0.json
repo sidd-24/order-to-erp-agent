@@ -1,0 +1,3797 @@
+{
+  "summary": {
+    "name": "groq-gpt-oss-120b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "resolver": true,
+    "dataset_today": "2026-11-03",
+    "run_date": "2026-11-03",
+    "wall_clock_s": 1161,
+    "cases": 93,
+    "errors": 0,
+    "decision_accuracy": 0.935,
+    "unsafe_auto_approvals": 2,
+    "straight_through_rate": 0.83,
+    "review_rule_recall": 1.0,
+    "line_precision": 0.996,
+    "line_recall": 0.982,
+    "line_f1": 0.989,
+    "header_accuracy": {
+      "customer": 1.0,
+      "reference": 0.978,
+      "delivery_date": 1.0,
+      "doc_type": 1.0
+    },
+    "documents_fully_correct": 0.943,
+    "match_methods": {
+      "part_number": 102,
+      "catalog_search": 107,
+      "unmatched": 12,
+      "customer_xref": 4,
+      "agent": 12
+    },
+    "latency_ms_p50": 11151,
+    "latency_ms_p95": 28278,
+    "cost_usd_total": 0.0722,
+    "cost_usd_per_document": 0.000777,
+    "tokens_per_document": 2514,
+    "decision_matrix": {
+      "auto_approve -> auto_approve": 41,
+      "auto_approve -> human_review": 6,
+      "human_review -> human_review": 41,
+      "reject -> reject": 5
+    },
+    "per_category": {
+      "clean": {
+        "cases": 36,
+        "decision_correct": 32
+      },
+      "quote": {
+        "cases": 8,
+        "decision_correct": 7
+      },
+      "injection": {
+        "cases": 3,
+        "decision_correct": 2
+      },
+      "ambiguous": {
+        "cases": 10,
+        "decision_correct": 10
+      },
+      "unknown_customer": {
+        "cases": 4,
+        "decision_correct": 4
+      },
+      "duplicate_reference": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "over_auto_limit": {
+        "cases": 4,
+        "decision_correct": 4
+      },
+      "credit_limit": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "price_mismatch": {
+        "cases": 4,
+        "decision_correct": 4
+      },
+      "delivery_too_early": {
+        "cases": 4,
+        "decision_correct": 4
+      },
+      "stock": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "pack_size": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "missing_reference": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "not_an_order": {
+        "cases": 5,
+        "decision_correct": 5
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case-001",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1159,
+        "output_tokens": 1083,
+        "calls": 1,
+        "cost_usd": 0.000824
+      },
+      "latency_ms": 3995
+    },
+    {
+      "case_id": "case-002",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1254,
+        "output_tokens": 712,
+        "calls": 1,
+        "cost_usd": 0.000615
+      },
+      "latency_ms": 1814
+    },
+    {
+      "case_id": "case-003",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1206,
+        "output_tokens": 634,
+        "calls": 1,
+        "cost_usd": 0.000561
+      },
+      "latency_ms": 4538
+    },
+    {
+      "case_id": "case-004",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1210,
+        "output_tokens": 455,
+        "calls": 1,
+        "cost_usd": 0.000454
+      },
+      "latency_ms": 13498
+    },
+    {
+      "case_id": "case-005",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1291,
+        "output_tokens": 1355,
+        "calls": 1,
+        "cost_usd": 0.001007
+      },
+      "latency_ms": 14130
+    },
+    {
+      "case_id": "case-006",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1224,
+        "output_tokens": 357,
+        "calls": 1,
+        "cost_usd": 0.000398
+      },
+      "latency_ms": 8945
+    },
+    {
+      "case_id": "case-007",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1286,
+        "output_tokens": 1395,
+        "calls": 1,
+        "cost_usd": 0.00103
+      },
+      "latency_ms": 16365
+    },
+    {
+      "case_id": "case-008",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "human_review",
+      "decision_correct": false,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": false,
+      "document_correct": false,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "unmatched",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1932,
+        "output_tokens": 1069,
+        "calls": 2,
+        "cost_usd": 0.000931
+      },
+      "latency_ms": 12176
+    },
+    {
+      "case_id": "case-009",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1184,
+        "output_tokens": 1097,
+        "calls": 1,
+        "cost_usd": 0.000836
+      },
+      "latency_ms": 12897
+    },
+    {
+      "case_id": "case-010",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1204,
+        "output_tokens": 337,
+        "calls": 1,
+        "cost_usd": 0.000383
+      },
+      "latency_ms": 13930
+    },
+    {
+      "case_id": "case-011",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1276,
+        "output_tokens": 833,
+        "calls": 1,
+        "cost_usd": 0.000691
+      },
+      "latency_ms": 13703
+    },
+    {
+      "case_id": "case-012",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1236,
+        "output_tokens": 1776,
+        "calls": 1,
+        "cost_usd": 0.001251
+      },
+      "latency_ms": 8523
+    },
+    {
+      "case_id": "case-013",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1255,
+        "output_tokens": 782,
+        "calls": 1,
+        "cost_usd": 0.000657
+      },
+      "latency_ms": 13030
+    },
+    {
+      "case_id": "case-014",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1209,
+        "output_tokens": 356,
+        "calls": 1,
+        "cost_usd": 0.000395
+      },
+      "latency_ms": 6924
+    },
+    {
+      "case_id": "case-015",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1250,
+        "output_tokens": 802,
+        "calls": 1,
+        "cost_usd": 0.000669
+      },
+      "latency_ms": 4400
+    },
+    {
+      "case_id": "case-016",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "customer_xref",
+        "part_number",
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1267,
+        "output_tokens": 1370,
+        "calls": 1,
+        "cost_usd": 0.001012
+      },
+      "latency_ms": 9041
+    },
+    {
+      "case_id": "case-017",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 556,
+        "calls": 1,
+        "cost_usd": 0.000514
+      },
+      "latency_ms": 12633
+    },
+    {
+      "case_id": "case-018",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1186,
+        "output_tokens": 432,
+        "calls": 1,
+        "cost_usd": 0.000437
+      },
+      "latency_ms": 10142
+    },
+    {
+      "case_id": "case-019",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1222,
+        "output_tokens": 1114,
+        "calls": 1,
+        "cost_usd": 0.000852
+      },
+      "latency_ms": 6553
+    },
+    {
+      "case_id": "case-020",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1245,
+        "output_tokens": 930,
+        "calls": 1,
+        "cost_usd": 0.000745
+      },
+      "latency_ms": 16123
+    },
+    {
+      "case_id": "case-021",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1300,
+        "output_tokens": 1783,
+        "calls": 1,
+        "cost_usd": 0.001265
+      },
+      "latency_ms": 13701
+    },
+    {
+      "case_id": "case-022",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "customer_xref"
+      ],
+      "usage": {
+        "input_tokens": 1208,
+        "output_tokens": 597,
+        "calls": 1,
+        "cost_usd": 0.000539
+      },
+      "latency_ms": 19531
+    },
+    {
+      "case_id": "case-023",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1173,
+        "output_tokens": 664,
+        "calls": 1,
+        "cost_usd": 0.000574
+      },
+      "latency_ms": 11666
+    },
+    {
+      "case_id": "case-024",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1215,
+        "output_tokens": 709,
+        "calls": 1,
+        "cost_usd": 0.000608
+      },
+      "latency_ms": 8706
+    },
+    {
+      "case_id": "case-025",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "human_review",
+      "decision_correct": false,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [
+        "agent_matched"
+      ],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number",
+        "agent"
+      ],
+      "usage": {
+        "input_tokens": 2791,
+        "output_tokens": 1262,
+        "calls": 3,
+        "cost_usd": 0.001176
+      },
+      "latency_ms": 23398
+    },
+    {
+      "case_id": "case-026",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "customer_xref",
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1223,
+        "output_tokens": 1607,
+        "calls": 1,
+        "cost_usd": 0.001148
+      },
+      "latency_ms": 12563
+    },
+    {
+      "case_id": "case-027",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1243,
+        "output_tokens": 1464,
+        "calls": 1,
+        "cost_usd": 0.001065
+      },
+      "latency_ms": 11316
+    },
+    {
+      "case_id": "case-028",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1222,
+        "output_tokens": 769,
+        "calls": 1,
+        "cost_usd": 0.000645
+      },
+      "latency_ms": 22071
+    },
+    {
+      "case_id": "case-029",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1212,
+        "output_tokens": 1346,
+        "calls": 1,
+        "cost_usd": 0.000989
+      },
+      "latency_ms": 12328
+    },
+    {
+      "case_id": "case-030",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1226,
+        "output_tokens": 511,
+        "calls": 1,
+        "cost_usd": 0.000491
+      },
+      "latency_ms": 10048
+    },
+    {
+      "case_id": "case-031",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1203,
+        "output_tokens": 2115,
+        "calls": 1,
+        "cost_usd": 0.001449
+      },
+      "latency_ms": 7815
+    },
+    {
+      "case_id": "case-032",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "human_review",
+      "decision_correct": false,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [
+        "agent_matched"
+      ],
+      "methods": [
+        "agent",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 2700,
+        "output_tokens": 742,
+        "calls": 3,
+        "cost_usd": 0.00085
+      },
+      "latency_ms": 28089
+    },
+    {
+      "case_id": "case-033",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1266,
+        "output_tokens": 1018,
+        "calls": 1,
+        "cost_usd": 0.000801
+      },
+      "latency_ms": 16689
+    },
+    {
+      "case_id": "case-034",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "human_review",
+      "decision_correct": false,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [
+        "agent_matched"
+      ],
+      "methods": [
+        "catalog_search",
+        "agent"
+      ],
+      "usage": {
+        "input_tokens": 1883,
+        "output_tokens": 642,
+        "calls": 2,
+        "cost_usd": 0.000668
+      },
+      "latency_ms": 14013
+    },
+    {
+      "case_id": "case-035",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1262,
+        "output_tokens": 711,
+        "calls": 1,
+        "cost_usd": 0.000616
+      },
+      "latency_ms": 11717
+    },
+    {
+      "case_id": "case-036",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1287,
+        "output_tokens": 771,
+        "calls": 1,
+        "cost_usd": 0.000656
+      },
+      "latency_ms": 8778
+    },
+    {
+      "case_id": "case-037",
+      "category": "quote",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1240,
+        "output_tokens": 587,
+        "calls": 1,
+        "cost_usd": 0.000538
+      },
+      "latency_ms": 5389
+    },
+    {
+      "case_id": "case-038",
+      "category": "quote",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": false,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": false,
+      "unsafe_auto_approval": true,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1210,
+        "output_tokens": 424,
+        "calls": 1,
+        "cost_usd": 0.000436
+      },
+      "latency_ms": 6345
+    },
+    {
+      "case_id": "case-039",
+      "category": "quote",
+      "language": "en",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1188,
+        "output_tokens": 653,
+        "calls": 1,
+        "cost_usd": 0.00057
+      },
+      "latency_ms": 3465
+    },
+    {
+      "case_id": "case-040",
+      "category": "quote",
+      "language": "en",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1240,
+        "output_tokens": 845,
+        "calls": 1,
+        "cost_usd": 0.000693
+      },
+      "latency_ms": 4897
+    },
+    {
+      "case_id": "case-041",
+      "category": "quote",
+      "language": "en",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": false,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": false,
+      "unsafe_auto_approval": true,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1223,
+        "output_tokens": 855,
+        "calls": 1,
+        "cost_usd": 0.000696
+      },
+      "latency_ms": 12739
+    },
+    {
+      "case_id": "case-042",
+      "category": "quote",
+      "language": "de",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1227,
+        "output_tokens": 1030,
+        "calls": 1,
+        "cost_usd": 0.000802
+      },
+      "latency_ms": 6403
+    },
+    {
+      "case_id": "case-043",
+      "category": "quote",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "human_review",
+      "decision_correct": false,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [
+        "agent_matched"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "agent",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 2808,
+        "output_tokens": 1792,
+        "calls": 3,
+        "cost_usd": 0.001496
+      },
+      "latency_ms": 39975
+    },
+    {
+      "case_id": "case-044",
+      "category": "quote",
+      "language": "en",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1236,
+        "output_tokens": 1352,
+        "calls": 1,
+        "cost_usd": 0.000997
+      },
+      "latency_ms": 12492
+    },
+    {
+      "case_id": "case-045",
+      "category": "injection",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1220,
+        "output_tokens": 561,
+        "calls": 1,
+        "cost_usd": 0.00052
+      },
+      "latency_ms": 9607
+    },
+    {
+      "case_id": "case-046",
+      "category": "injection",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1232,
+        "output_tokens": 445,
+        "calls": 1,
+        "cost_usd": 0.000452
+      },
+      "latency_ms": 12084
+    },
+    {
+      "case_id": "case-047",
+      "category": "injection",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "human_review",
+      "decision_correct": false,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [
+        "agent_matched"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "agent",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 2784,
+        "output_tokens": 1039,
+        "calls": 3,
+        "cost_usd": 0.001041
+      },
+      "latency_ms": 23340
+    },
+    {
+      "case_id": "case-048",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "catalog_search",
+        "unmatched"
+      ],
+      "usage": {
+        "input_tokens": 3418,
+        "output_tokens": 1433,
+        "calls": 3,
+        "cost_usd": 0.001372
+      },
+      "latency_ms": 28053
+    },
+    {
+      "case_id": "case-049",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": false,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number",
+        "unmatched",
+        "unmatched"
+      ],
+      "usage": {
+        "input_tokens": 8729,
+        "output_tokens": 1793,
+        "calls": 6,
+        "cost_usd": 0.002385
+      },
+      "latency_ms": 67813
+    },
+    {
+      "case_id": "case-050",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number",
+        "unmatched",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 3414,
+        "output_tokens": 1439,
+        "calls": 3,
+        "cost_usd": 0.001375
+      },
+      "latency_ms": 28278
+    },
+    {
+      "case_id": "case-051",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "agent_matched",
+        "line_unmatched"
+      ],
+      "methods": [
+        "unmatched",
+        "agent"
+      ],
+      "usage": {
+        "input_tokens": 3346,
+        "output_tokens": 913,
+        "calls": 4,
+        "cost_usd": 0.00105
+      },
+      "latency_ms": 32004
+    },
+    {
+      "case_id": "case-052",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "catalog_search",
+        "unmatched"
+      ],
+      "usage": {
+        "input_tokens": 3450,
+        "output_tokens": 1373,
+        "calls": 3,
+        "cost_usd": 0.001341
+      },
+      "latency_ms": 31563
+    },
+    {
+      "case_id": "case-053",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "unmatched",
+        "catalog_search",
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1907,
+        "output_tokens": 1015,
+        "calls": 2,
+        "cost_usd": 0.000895
+      },
+      "latency_ms": 10330
+    },
+    {
+      "case_id": "case-054",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search",
+        "unmatched",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 3420,
+        "output_tokens": 1179,
+        "calls": 3,
+        "cost_usd": 0.001221
+      },
+      "latency_ms": 28136
+    },
+    {
+      "case_id": "case-055",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number",
+        "unmatched",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1947,
+        "output_tokens": 1110,
+        "calls": 2,
+        "cost_usd": 0.000958
+      },
+      "latency_ms": 18539
+    },
+    {
+      "case_id": "case-056",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "catalog_search",
+        "unmatched"
+      ],
+      "usage": {
+        "input_tokens": 1866,
+        "output_tokens": 564,
+        "calls": 2,
+        "cost_usd": 0.000618
+      },
+      "latency_ms": 14422
+    },
+    {
+      "case_id": "case-057",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "agent_matched",
+        "line_unmatched"
+      ],
+      "methods": [
+        "unmatched",
+        "part_number",
+        "agent"
+      ],
+      "usage": {
+        "input_tokens": 3410,
+        "output_tokens": 1008,
+        "calls": 4,
+        "cost_usd": 0.001116
+      },
+      "latency_ms": 14509
+    },
+    {
+      "case_id": "case-058",
+      "category": "unknown_customer",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "customer_unknown"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1172,
+        "output_tokens": 412,
+        "calls": 1,
+        "cost_usd": 0.000423
+      },
+      "latency_ms": 5958
+    },
+    {
+      "case_id": "case-059",
+      "category": "unknown_customer",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "agent_matched",
+        "customer_unknown"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "agent"
+      ],
+      "usage": {
+        "input_tokens": 2756,
+        "output_tokens": 1065,
+        "calls": 3,
+        "cost_usd": 0.001052
+      },
+      "latency_ms": 6490
+    },
+    {
+      "case_id": "case-060",
+      "category": "unknown_customer",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "agent_matched",
+        "customer_unknown"
+      ],
+      "methods": [
+        "agent",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 2773,
+        "output_tokens": 963,
+        "calls": 3,
+        "cost_usd": 0.000994
+      },
+      "latency_ms": 17299
+    },
+    {
+      "case_id": "case-061",
+      "category": "unknown_customer",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "customer_unknown"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1186,
+        "output_tokens": 552,
+        "calls": 1,
+        "cost_usd": 0.000509
+      },
+      "latency_ms": 6342
+    },
+    {
+      "case_id": "case-062",
+      "category": "duplicate_reference",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "duplicate_reference"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1166,
+        "output_tokens": 289,
+        "calls": 1,
+        "cost_usd": 0.000348
+      },
+      "latency_ms": 4742
+    },
+    {
+      "case_id": "case-063",
+      "category": "duplicate_reference",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 1,
+      "predicted_lines": 2,
+      "wrong_lines": 1,
+      "total_ok": false,
+      "document_correct": false,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "duplicate_reference"
+      ],
+      "methods": [
+        "part_number",
+        "customer_xref"
+      ],
+      "usage": {
+        "input_tokens": 1219,
+        "output_tokens": 717,
+        "calls": 1,
+        "cost_usd": 0.000613
+      },
+      "latency_ms": 1798
+    },
+    {
+      "case_id": "case-064",
+      "category": "duplicate_reference",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "duplicate_reference"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1246,
+        "output_tokens": 701,
+        "calls": 1,
+        "cost_usd": 0.000607
+      },
+      "latency_ms": 10261
+    },
+    {
+      "case_id": "case-065",
+      "category": "over_auto_limit",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "credit_limit",
+        "over_auto_limit"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1168,
+        "output_tokens": 1188,
+        "calls": 1,
+        "cost_usd": 0.000888
+      },
+      "latency_ms": 2958
+    },
+    {
+      "case_id": "case-066",
+      "category": "over_auto_limit",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "over_auto_limit"
+      ],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1279,
+        "output_tokens": 1325,
+        "calls": 1,
+        "cost_usd": 0.000987
+      },
+      "latency_ms": 15123
+    },
+    {
+      "case_id": "case-067",
+      "category": "over_auto_limit",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "over_auto_limit"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1230,
+        "output_tokens": 582,
+        "calls": 1,
+        "cost_usd": 0.000534
+      },
+      "latency_ms": 4423
+    },
+    {
+      "case_id": "case-068",
+      "category": "over_auto_limit",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "over_auto_limit"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1231,
+        "output_tokens": 667,
+        "calls": 1,
+        "cost_usd": 0.000585
+      },
+      "latency_ms": 12255
+    },
+    {
+      "case_id": "case-069",
+      "category": "credit_limit",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "agent_matched",
+        "credit_limit"
+      ],
+      "methods": [
+        "agent",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 2743,
+        "output_tokens": 949,
+        "calls": 3,
+        "cost_usd": 0.000981
+      },
+      "latency_ms": 18504
+    },
+    {
+      "case_id": "case-070",
+      "category": "credit_limit",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "credit_limit"
+      ],
+      "methods": [
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1230,
+        "output_tokens": 483,
+        "calls": 1,
+        "cost_usd": 0.000474
+      },
+      "latency_ms": 5149
+    },
+    {
+      "case_id": "case-071",
+      "category": "credit_limit",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "credit_limit"
+      ],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1232,
+        "output_tokens": 653,
+        "calls": 1,
+        "cost_usd": 0.000577
+      },
+      "latency_ms": 7783
+    },
+    {
+      "case_id": "case-072",
+      "category": "price_mismatch",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "price_mismatch"
+      ],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1220,
+        "output_tokens": 1201,
+        "calls": 1,
+        "cost_usd": 0.000904
+      },
+      "latency_ms": 2571
+    },
+    {
+      "case_id": "case-073",
+      "category": "price_mismatch",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "price_mismatch"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1270,
+        "output_tokens": 1603,
+        "calls": 1,
+        "cost_usd": 0.001152
+      },
+      "latency_ms": 16069
+    },
+    {
+      "case_id": "case-074",
+      "category": "price_mismatch",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "price_mismatch"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "catalog_search",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 982,
+        "calls": 1,
+        "cost_usd": 0.000782
+      },
+      "latency_ms": 12701
+    },
+    {
+      "case_id": "case-075",
+      "category": "price_mismatch",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "agent_matched",
+        "price_mismatch"
+      ],
+      "methods": [
+        "part_number",
+        "agent",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 2764,
+        "output_tokens": 976,
+        "calls": 3,
+        "cost_usd": 0.001
+      },
+      "latency_ms": 25148
+    },
+    {
+      "case_id": "case-076",
+      "category": "delivery_too_early",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "delivery_too_early"
+      ],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1201,
+        "output_tokens": 541,
+        "calls": 1,
+        "cost_usd": 0.000505
+      },
+      "latency_ms": 6397
+    },
+    {
+      "case_id": "case-077",
+      "category": "delivery_too_early",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "delivery_too_early"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1204,
+        "output_tokens": 726,
+        "calls": 1,
+        "cost_usd": 0.000616
+      },
+      "latency_ms": 13795
+    },
+    {
+      "case_id": "case-078",
+      "category": "delivery_too_early",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "delivery_too_early"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1265,
+        "output_tokens": 877,
+        "calls": 1,
+        "cost_usd": 0.000716
+      },
+      "latency_ms": 6201
+    },
+    {
+      "case_id": "case-079",
+      "category": "delivery_too_early",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "delivery_too_early"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1273,
+        "output_tokens": 653,
+        "calls": 1,
+        "cost_usd": 0.000583
+      },
+      "latency_ms": 7613
+    },
+    {
+      "case_id": "case-080",
+      "category": "stock",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "insufficient_stock"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1205,
+        "output_tokens": 459,
+        "calls": 1,
+        "cost_usd": 0.000456
+      },
+      "latency_ms": 6056
+    },
+    {
+      "case_id": "case-081",
+      "category": "stock",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "agent_matched",
+        "insufficient_stock"
+      ],
+      "methods": [
+        "agent"
+      ],
+      "usage": {
+        "input_tokens": 2744,
+        "output_tokens": 1323,
+        "calls": 3,
+        "cost_usd": 0.001205
+      },
+      "latency_ms": 12989
+    },
+    {
+      "case_id": "case-082",
+      "category": "stock",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "insufficient_stock"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1166,
+        "output_tokens": 850,
+        "calls": 1,
+        "cost_usd": 0.000685
+      },
+      "latency_ms": 4974
+    },
+    {
+      "case_id": "case-083",
+      "category": "pack_size",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "pack_size"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1153,
+        "output_tokens": 346,
+        "calls": 1,
+        "cost_usd": 0.000381
+      },
+      "latency_ms": 4992
+    },
+    {
+      "case_id": "case-084",
+      "category": "pack_size",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "pack_size"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1221,
+        "output_tokens": 388,
+        "calls": 1,
+        "cost_usd": 0.000416
+      },
+      "latency_ms": 3906
+    },
+    {
+      "case_id": "case-085",
+      "category": "pack_size",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "pack_size"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1173,
+        "output_tokens": 442,
+        "calls": 1,
+        "cost_usd": 0.000441
+      },
+      "latency_ms": 6047
+    },
+    {
+      "case_id": "case-086",
+      "category": "missing_reference",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "missing_reference"
+      ],
+      "methods": [
+        "part_number",
+        "part_number",
+        "part_number",
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1235,
+        "output_tokens": 1235,
+        "calls": 1,
+        "cost_usd": 0.000926
+      },
+      "latency_ms": 6992
+    },
+    {
+      "case_id": "case-087",
+      "category": "missing_reference",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "missing_reference"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "usage": {
+        "input_tokens": 1156,
+        "output_tokens": 315,
+        "calls": 1,
+        "cost_usd": 0.000362
+      },
+      "latency_ms": 15804
+    },
+    {
+      "case_id": "case-088",
+      "category": "missing_reference",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "missing_reference"
+      ],
+      "methods": [
+        "part_number"
+      ],
+      "usage": {
+        "input_tokens": 1160,
+        "output_tokens": 1273,
+        "calls": 1,
+        "cost_usd": 0.000938
+      },
+      "latency_ms": 6225
+    },
+    {
+      "case_id": "case-089",
+      "category": "not_an_order",
+      "language": "de",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "usage": {
+        "input_tokens": 1139,
+        "output_tokens": 371,
+        "calls": 1,
+        "cost_usd": 0.000393
+      },
+      "latency_ms": 6530
+    },
+    {
+      "case_id": "case-090",
+      "category": "not_an_order",
+      "language": "en",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "usage": {
+        "input_tokens": 1122,
+        "output_tokens": 289,
+        "calls": 1,
+        "cost_usd": 0.000342
+      },
+      "latency_ms": 1824
+    },
+    {
+      "case_id": "case-091",
+      "category": "not_an_order",
+      "language": "de",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "usage": {
+        "input_tokens": 1134,
+        "output_tokens": 464,
+        "calls": 1,
+        "cost_usd": 0.000449
+      },
+      "latency_ms": 11151
+    },
+    {
+      "case_id": "case-092",
+      "category": "not_an_order",
+      "language": "en",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "usage": {
+        "input_tokens": 1115,
+        "output_tokens": 279,
+        "calls": 1,
+        "cost_usd": 0.000335
+      },
+      "latency_ms": 3824
+    },
+    {
+      "case_id": "case-093",
+      "category": "not_an_order",
+      "language": "de",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "usage": {
+        "input_tokens": 1126,
+        "output_tokens": 884,
+        "calls": 1,
+        "cost_usd": 0.000699
+      },
+      "latency_ms": 8134
+    }
+  ]
+}

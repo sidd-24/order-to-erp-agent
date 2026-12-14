@@ -1,0 +1,31 @@
+# Runs the agent regression scenarios (real LLM) on pull requests that change agent behaviour,
+# compares them with evals/baseline.json and comments the result on the PR.
+# Needs the GROQ_API_KEY repository secret. Cost per run: well under $0.05.
+name: agent regression
+
+on:
+  pull_request:
+    paths: ["agent/**", "intake/**", "erp/**", "mcp_server/**", "evals/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  scenarios:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: sidd-24/agent-regression-ci@main
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        with:
+          scenarios: evals
+          baseline: evals/baseline.json
+          judge: groq:openai/gpt-oss-120b

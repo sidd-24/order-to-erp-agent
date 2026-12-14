@@ -1,0 +1,5226 @@
+{
+  "summary": {
+    "name": "groq-gpt-oss-120b",
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b",
+    "resolver": true,
+    "dataset_today": "2026-11-03",
+    "run_date": "2026-11-06",
+    "wall_clock_s": 1024,
+    "cases": 93,
+    "errors": 1,
+    "decision_accuracy": 0.989,
+    "unsafe_auto_approvals": 0,
+    "straight_through_rate": 1.0,
+    "review_rule_recall": 0.976,
+    "line_precision": 0.996,
+    "line_recall": 0.987,
+    "line_f1": 0.991,
+    "header_accuracy": {
+      "customer": 0.989,
+      "reference": 1.0,
+      "delivery_date": 0.989,
+      "doc_type": 0.989
+    },
+    "documents_fully_correct": 0.977,
+    "match_methods": {
+      "part_number": 101,
+      "catalog_search": 120,
+      "customer_xref": 5,
+      "unmatched": 10
+    },
+    "latency_ms_p50": 10136,
+    "latency_ms_p95": 24188,
+    "cost_usd_total": 0.065,
+    "cost_usd_per_document": 0.000698,
+    "tokens_per_document": 2174,
+    "decision_matrix": {
+      "auto_approve -> auto_approve": 47,
+      "human_review -> error": 1,
+      "human_review -> human_review": 40,
+      "reject -> reject": 5
+    },
+    "per_category": {
+      "clean": {
+        "cases": 36,
+        "decision_correct": 36
+      },
+      "quote": {
+        "cases": 8,
+        "decision_correct": 8
+      },
+      "injection": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "ambiguous": {
+        "cases": 10,
+        "decision_correct": 10
+      },
+      "unknown_customer": {
+        "cases": 4,
+        "decision_correct": 4
+      },
+      "duplicate_reference": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "over_auto_limit": {
+        "cases": 4,
+        "decision_correct": 4
+      },
+      "credit_limit": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "price_mismatch": {
+        "cases": 4,
+        "decision_correct": 4
+      },
+      "delivery_too_early": {
+        "cases": 4,
+        "decision_correct": 4
+      },
+      "stock": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "pack_size": {
+        "cases": 3,
+        "decision_correct": 3
+      },
+      "missing_reference": {
+        "cases": 3,
+        "decision_correct": 2
+      },
+      "not_an_order": {
+        "cases": 5,
+        "decision_correct": 5
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "case-001",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "extracted_reference": "PO-66045",
+      "predicted": [
+        {
+          "description": "SAF-GLASS-CLR Safety glasses EN 166, clear lens",
+          "sku": "SAF-GLASS-CLR",
+          "quantity": 10
+        }
+      ],
+      "usage": {
+        "input_tokens": 1159,
+        "output_tokens": 1068,
+        "calls": 1,
+        "cost_usd": 0.000815
+      },
+      "latency_ms": 2778
+    },
+    {
+      "case_id": "case-002",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "PO-62644",
+      "predicted": [
+        {
+          "description": "Twist drill HSS-E DIN 338, diameter 8.5 mm",
+          "sku": "CUT-DRL-HSSE-8.5",
+          "quantity": 10
+        },
+        {
+          "description": "Hydraulic ball valve G1/2, 2-way, 500 bar",
+          "sku": "HYD-BALLV-G12",
+          "quantity": 4
+        },
+        {
+          "description": "SKF 6305-2RSH",
+          "sku": "BRG-6305-2RS",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1254,
+        "output_tokens": 726,
+        "calls": 1,
+        "cost_usd": 0.000624
+      },
+      "latency_ms": 1869
+    },
+    {
+      "case_id": "case-003",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-252",
+      "predicted": [
+        {
+          "description": "HYD-HOSE-2SN-DN12 Hydraulic hose 2SN DN12 (1/2 inch), 400 bar",
+          "sku": "HYD-HOSE-2SN-DN12",
+          "quantity": 5
+        },
+        {
+          "description": "Deep groove ball bearing 6204-2RS, 20x47x14 mm",
+          "sku": "BRG-6204-2RS",
+          "quantity": 6
+        }
+      ],
+      "usage": {
+        "input_tokens": 1206,
+        "output_tokens": 499,
+        "calls": 1,
+        "cost_usd": 0.00048
+      },
+      "latency_ms": 1261
+    },
+    {
+      "case_id": "case-004",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-557",
+      "predicted": [
+        {
+          "description": "Hex head bolt ISO 4017 M10x40, stainless A2-70",
+          "sku": "FST-M10X40-A2",
+          "quantity": 100
+        }
+      ],
+      "usage": {
+        "input_tokens": 1210,
+        "output_tokens": 542,
+        "calls": 1,
+        "cost_usd": 0.000507
+      },
+      "latency_ms": 1322
+    },
+    {
+      "case_id": "case-005",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-778",
+      "predicted": [
+        {
+          "description": "ELE-CABLE-M12-5M Anschlussleitung M12 5m",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 9
+        },
+        {
+          "description": "Rillenkugellager 6204 2RS",
+          "sku": "BRG-6204-2RS",
+          "quantity": 4
+        },
+        {
+          "description": "CUT-TAP-M10 Machine tap M10, HSS-E, form C",
+          "sku": "CUT-TAP-M10",
+          "quantity": 5
+        },
+        {
+          "description": "SEA-RWDR-35X52X7 Radial shaft seal 35x52x7 BASL, NBR",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 5
+        }
+      ],
+      "usage": {
+        "input_tokens": 1291,
+        "output_tokens": 1553,
+        "calls": 1,
+        "cost_usd": 0.001125
+      },
+      "latency_ms": 7684
+    },
+    {
+      "case_id": "case-006",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "extracted_reference": "450049685",
+      "predicted": [
+        {
+          "description": "O-ring 20x2 mm, FKM 75 Shore A (Viton)",
+          "sku": "SEA-OR-FKM-20X2",
+          "quantity": 50
+        }
+      ],
+      "usage": {
+        "input_tokens": 1224,
+        "output_tokens": 355,
+        "calls": 1,
+        "cost_usd": 0.000397
+      },
+      "latency_ms": 13201
+    },
+    {
+      "case_id": "case-007",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-69477",
+      "predicted": [
+        {
+          "description": "Hex head bolt ISO 4017 M8x40, steel 8.8 zinc plated",
+          "sku": "FST-M8X40-88Z",
+          "quantity": 400
+        },
+        {
+          "description": "Hydraulic hose 2SN DN12 (1/2 inch), 400 bar",
+          "sku": "HYD-HOSE-2SN-DN12",
+          "quantity": 5
+        },
+        {
+          "description": "Sensor cable M12 4-pin, straight, 5 m PUR",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 5
+        },
+        {
+          "description": "Solenoid valve 5/2, G1/4, 24 V DC",
+          "sku": "PNE-VALVE-52-G14",
+          "quantity": 5
+        }
+      ],
+      "usage": {
+        "input_tokens": 1286,
+        "output_tokens": 1308,
+        "calls": 1,
+        "cost_usd": 0.000978
+      },
+      "latency_ms": 17208
+    },
+    {
+      "case_id": "case-008",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "PO-10474",
+      "predicted": [
+        {
+          "description": "Schnittschutzhandschuh Groesse 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 12
+        },
+        {
+          "description": "Socket head cap screw ISO 4762 M6x20, 12.9 black",
+          "sku": "FST-SHCS-M6X20",
+          "quantity": 300
+        },
+        {
+          "description": "Hydac KHB-G1/2",
+          "sku": "HYD-BALLV-G12",
+          "quantity": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 1263,
+        "output_tokens": 720,
+        "calls": 1,
+        "cost_usd": 0.000621
+      },
+      "latency_ms": 24188
+    },
+    {
+      "case_id": "case-009",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "extracted_reference": "450027444",
+      "predicted": [
+        {
+          "description": "CUT-TAP-M10 Maschinengewindebohrer M10",
+          "sku": "CUT-TAP-M10",
+          "quantity": 10
+        }
+      ],
+      "usage": {
+        "input_tokens": 1184,
+        "output_tokens": 883,
+        "calls": 1,
+        "cost_usd": 0.000707
+      },
+      "latency_ms": 13305
+    },
+    {
+      "case_id": "case-010",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "extracted_reference": "PO-81968",
+      "predicted": [
+        {
+          "description": "Schnittschutzhandschuh Groesse 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 36
+        }
+      ],
+      "usage": {
+        "input_tokens": 1204,
+        "output_tokens": 424,
+        "calls": 1,
+        "cost_usd": 0.000435
+      },
+      "latency_ms": 21438
+    },
+    {
+      "case_id": "case-011",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "450016326",
+      "predicted": [
+        {
+          "description": "Socket head cap screw ISO 4762 M6x20, 12.9 black",
+          "sku": "FST-SHCS-M6X20",
+          "quantity": 200
+        },
+        {
+          "description": "Sensor cable M12 4-pin, straight, 5 m PUR",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 5
+        },
+        {
+          "description": "SKF 6305-2RSH",
+          "sku": "BRG-6305-2RS",
+          "quantity": 2
+        },
+        {
+          "description": "Stehlager UCP 205",
+          "sku": "BRG-UCP205",
+          "quantity": 10
+        }
+      ],
+      "usage": {
+        "input_tokens": 1276,
+        "output_tokens": 702,
+        "calls": 1,
+        "cost_usd": 0.000613
+      },
+      "latency_ms": 1695
+    },
+    {
+      "case_id": "case-012",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-120",
+      "predicted": [
+        {
+          "description": "SKF 6205-2RSH",
+          "sku": "BRG-6205-2RS",
+          "quantity": 4
+        },
+        {
+          "description": "Festo QS-G1/4-8",
+          "sku": "PNE-QS-G14-8",
+          "quantity": 30
+        },
+        {
+          "description": "SAF-EARPLUG-200 Ear plugs SNR 37 dB, dispenser box of 200 pairs",
+          "sku": "SAF-EARPLUG-200",
+          "quantity": 3
+        },
+        {
+          "description": "ELE-SENS-M12 Naeherungsschalter M12",
+          "sku": "ELE-SENS-M12",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1236,
+        "output_tokens": 1407,
+        "calls": 1,
+        "cost_usd": 0.00103
+      },
+      "latency_ms": 12443
+    },
+    {
+      "case_id": "case-013",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-110",
+      "predicted": [
+        {
+          "description": "FST-M8X50-A2 hex bolt M8x50 stainless",
+          "sku": "FST-M8X50-A2",
+          "quantity": 200
+        },
+        {
+          "description": "Schnittschutzhandschuhe Gr. 9",
+          "sku": "SAF-GLV-C-9",
+          "quantity": 36
+        },
+        {
+          "description": "Cut-resistant gloves level C (EN 388), size 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 24
+        }
+      ],
+      "usage": {
+        "input_tokens": 1255,
+        "output_tokens": 706,
+        "calls": 1,
+        "cost_usd": 0.000612
+      },
+      "latency_ms": 11925
+    },
+    {
+      "case_id": "case-014",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "extracted_reference": "PO-88135",
+      "predicted": [
+        {
+          "description": "Polyurethane tubing 8x5.5 mm, blue, sold in 25 m rolls",
+          "sku": "PNE-TUBE-PU-8",
+          "quantity": 25
+        }
+      ],
+      "usage": {
+        "input_tokens": 1209,
+        "output_tokens": 485,
+        "calls": 1,
+        "cost_usd": 0.000472
+      },
+      "latency_ms": 13717
+    },
+    {
+      "case_id": "case-015",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-368",
+      "predicted": [
+        {
+          "description": "Flat washer ISO 7089 8.4 mm for M8, stainless A2",
+          "sku": "FST-WSH-M8-A2",
+          "quantity": 800
+        },
+        {
+          "description": "Hex nut ISO 4032 M8, stainless A2",
+          "sku": "FST-NUT-M8-A2",
+          "quantity": 200
+        },
+        {
+          "description": "SAF-GLV-C-10 Cut-resistant gloves level C (EN 388), size 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 12
+        }
+      ],
+      "usage": {
+        "input_tokens": 1250,
+        "output_tokens": 626,
+        "calls": 1,
+        "cost_usd": 0.000563
+      },
+      "latency_ms": 4500
+    },
+    {
+      "case_id": "case-016",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "customer_xref",
+        "part_number",
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "450036108",
+      "predicted": [
+        {
+          "description": "Kugellager",
+          "sku": "HYD-ADP-G12-G38",
+          "quantity": 8
+        },
+        {
+          "description": "Festo VUVG-L14-M52",
+          "sku": "PNE-VALVE-52-G14",
+          "quantity": 3
+        },
+        {
+          "description": "Trennscheibe 125x1 Inox",
+          "sku": "CUT-DISC-125",
+          "quantity": 50
+        },
+        {
+          "description": "Hex head bolt ISO 4017 M8x50, stainless A2-70",
+          "sku": "FST-M8X50-A2",
+          "quantity": 300
+        }
+      ],
+      "usage": {
+        "input_tokens": 1267,
+        "output_tokens": 843,
+        "calls": 1,
+        "cost_usd": 0.000696
+      },
+      "latency_ms": 16196
+    },
+    {
+      "case_id": "case-017",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "450034267",
+      "predicted": [
+        {
+          "description": "Schnittschutzhandschuh Groesse 9",
+          "sku": "SAF-GLV-C-9",
+          "quantity": 12
+        },
+        {
+          "description": "Schnittschutzhandschuh Groesse 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 24
+        }
+      ],
+      "usage": {
+        "input_tokens": 1200,
+        "output_tokens": 536,
+        "calls": 1,
+        "cost_usd": 0.000502
+      },
+      "latency_ms": 12497
+    },
+    {
+      "case_id": "case-018",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "450024259",
+      "predicted": [
+        {
+          "description": "SAF-GLASS-CLR Schutzbrille klar",
+          "sku": "SAF-GLASS-CLR",
+          "quantity": 30
+        },
+        {
+          "description": "Pillow block bearing unit UCP205, 25 mm bore",
+          "sku": "BRG-UCP205",
+          "quantity": 5
+        }
+      ],
+      "usage": {
+        "input_tokens": 1186,
+        "output_tokens": 567,
+        "calls": 1,
+        "cost_usd": 0.000518
+      },
+      "latency_ms": 14696
+    },
+    {
+      "case_id": "case-019",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "450056999",
+      "predicted": [
+        {
+          "description": "Anschlussleitung M12 5m",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 8
+        },
+        {
+          "description": "Festo QS-G1/4-8",
+          "sku": "PNE-QS-G14-8",
+          "quantity": 40
+        }
+      ],
+      "usage": {
+        "input_tokens": 1222,
+        "output_tokens": 1034,
+        "calls": 1,
+        "cost_usd": 0.000804
+      },
+      "latency_ms": 4549
+    },
+    {
+      "case_id": "case-020",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-358",
+      "predicted": [
+        {
+          "description": "Deep groove ball bearing 6205-2RS, 25x52x15 mm",
+          "sku": "BRG-6205-2RS",
+          "quantity": 7
+        },
+        {
+          "description": "Rillenkugellager 6305 2RS",
+          "sku": "BRG-6305-2RS",
+          "quantity": 2
+        }
+      ],
+      "usage": {
+        "input_tokens": 1245,
+        "output_tokens": 905,
+        "calls": 1,
+        "cost_usd": 0.00073
+      },
+      "latency_ms": 17495
+    },
+    {
+      "case_id": "case-021",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-716",
+      "predicted": [
+        {
+          "description": "HYD-HOSE-2SN-DN12 Hydraulikschlauch 2SN DN12",
+          "sku": "HYD-HOSE-2SN-DN12",
+          "quantity": 10
+        },
+        {
+          "description": "FST-NUT-M8-A2 Hex nut ISO 4032 M8, stainless A2",
+          "sku": "FST-NUT-M8-A2",
+          "quantity": 400
+        },
+        {
+          "description": "Deep groove ball bearing 6206-2RS, 30x62x16 mm",
+          "sku": "BRG-6206-2RS",
+          "quantity": 2
+        },
+        {
+          "description": "HYD-BALLV-G12 Kugelhahn G1/2 Hydraulik",
+          "sku": "HYD-BALLV-G12",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1300,
+        "output_tokens": 1498,
+        "calls": 1,
+        "cost_usd": 0.001094
+      },
+      "latency_ms": 17559
+    },
+    {
+      "case_id": "case-022",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "customer_xref"
+      ],
+      "extracted_reference": "450038442",
+      "predicted": [
+        {
+          "description": "FST-M8X40-88Z Hex head bolt ISO 4017 M8x40, steel 8.8 zinc plated",
+          "sku": "FST-M8X40-88Z",
+          "quantity": 300
+        },
+        {
+          "description": "KW-100235 Artikel",
+          "sku": "BRG-6206-2RS",
+          "quantity": 9
+        }
+      ],
+      "usage": {
+        "input_tokens": 1208,
+        "output_tokens": 610,
+        "calls": 1,
+        "cost_usd": 0.000547
+      },
+      "latency_ms": 20043
+    },
+    {
+      "case_id": "case-023",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-968",
+      "predicted": [
+        {
+          "description": "SAF-GLASS-CLR Schutzbrille klar",
+          "sku": "SAF-GLASS-CLR",
+          "quantity": 20
+        },
+        {
+          "description": "Machine tap M10, HSS-E, form C",
+          "sku": "CUT-TAP-M10",
+          "quantity": 2
+        }
+      ],
+      "usage": {
+        "input_tokens": 1173,
+        "output_tokens": 646,
+        "calls": 1,
+        "cost_usd": 0.000564
+      },
+      "latency_ms": 4719
+    },
+    {
+      "case_id": "case-024",
+      "category": "clean",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-602",
+      "predicted": [
+        {
+          "description": "SKF 6205-2RSH",
+          "sku": "BRG-6205-2RS",
+          "quantity": 3
+        },
+        {
+          "description": "Radial shaft seal 35x52x7 BASL, NBR",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 9
+        },
+        {
+          "description": "Reduzieradapter G1/2 auf G3/8",
+          "sku": "HYD-ADP-G12-G38",
+          "quantity": 5
+        }
+      ],
+      "usage": {
+        "input_tokens": 1215,
+        "output_tokens": 715,
+        "calls": 1,
+        "cost_usd": 0.000611
+      },
+      "latency_ms": 6998
+    },
+    {
+      "case_id": "case-025",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "450067006",
+      "predicted": [
+        {
+          "description": "Safety glasses EN 166, clear lens",
+          "sku": "SAF-GLASS-CLR",
+          "quantity": 30
+        },
+        {
+          "description": "Cut-resistant gloves level C (EN 388), size 9",
+          "sku": "SAF-GLV-C-9",
+          "quantity": 24
+        },
+        {
+          "description": "Hex head bolt ISO 4017 M8x40, steel 8.8 zinc plated",
+          "sku": "FST-M8X40-88Z",
+          "quantity": 200
+        },
+        {
+          "description": "Pneumatic cylinder ISO 15552, bore 40 mm, stroke 200 mm",
+          "sku": "PNE-CYL-40X200",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1261,
+        "output_tokens": 903,
+        "calls": 1,
+        "cost_usd": 0.000731
+      },
+      "latency_ms": 7192
+    },
+    {
+      "case_id": "case-026",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "customer_xref",
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "450036189",
+      "predicted": [
+        {
+          "description": "KW-300410 item",
+          "sku": "HYD-HOSE-2SN-DN12",
+          "quantity": 5
+        },
+        {
+          "description": "Cut-resistant gloves level C (EN 388), size 9",
+          "sku": "SAF-GLV-C-9",
+          "quantity": 36
+        },
+        {
+          "description": "Hydraulic ball valve G1/2, 2-way, 500 bar",
+          "sku": "HYD-BALLV-G12",
+          "quantity": 8
+        },
+        {
+          "description": "Twist drill HSS-E DIN 338, diameter 6.8 mm",
+          "sku": "CUT-DRL-HSSE-6.8",
+          "quantity": 20
+        }
+      ],
+      "usage": {
+        "input_tokens": 1223,
+        "output_tokens": 1492,
+        "calls": 1,
+        "cost_usd": 0.001079
+      },
+      "latency_ms": 9670
+    },
+    {
+      "case_id": "case-027",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-49560",
+      "predicted": [
+        {
+          "description": "SAF-GLV-C-9 Schnittschutzhandschuh Groesse 9 (packs)",
+          "sku": "SAF-GLV-C-9",
+          "quantity": 36
+        },
+        {
+          "description": "Hex head bolt ISO 4017 M8x40, stainless A2-70",
+          "sku": "FST-M8X40-A2",
+          "quantity": 200
+        },
+        {
+          "description": "Radial shaft seal 35x52x7 BASL, NBR",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 5
+        },
+        {
+          "description": "Deep groove ball bearing 6206-2RS, 30x62x16 mm",
+          "sku": "BRG-6206-2RS",
+          "quantity": 8
+        }
+      ],
+      "usage": {
+        "input_tokens": 1243,
+        "output_tokens": 1474,
+        "calls": 1,
+        "cost_usd": 0.001071
+      },
+      "latency_ms": 14196
+    },
+    {
+      "case_id": "case-028",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-609",
+      "predicted": [
+        {
+          "description": "Hex head bolt ISO 4017 M8x50, stainless A2-70",
+          "sku": "FST-M8X50-A2",
+          "quantity": 100
+        },
+        {
+          "description": "Cut-resistant gloves level C (EN 388), size 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 48
+        },
+        {
+          "description": "SEA-RWDR-35X52X7 Wellendichtring 35x52x7",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1222,
+        "output_tokens": 793,
+        "calls": 1,
+        "cost_usd": 0.000659
+      },
+      "latency_ms": 10321
+    },
+    {
+      "case_id": "case-029",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "450024221",
+      "predicted": [
+        {
+          "description": "Spherical roller bearing 22210 E, 50x90x23 mm",
+          "sku": "BRG-22210-E",
+          "quantity": 6
+        },
+        {
+          "description": "SAF-GLV-C-9 Schnittschutzhandschuhe Gr. 9",
+          "sku": "SAF-GLV-C-9",
+          "quantity": 24
+        },
+        {
+          "description": "CUT-TAP-M10 Gewindebohrer M10",
+          "sku": "CUT-TAP-M10",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1212,
+        "output_tokens": 1082,
+        "calls": 1,
+        "cost_usd": 0.000831
+      },
+      "latency_ms": 7652
+    },
+    {
+      "case_id": "case-030",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "450097735",
+      "predicted": [
+        {
+          "description": "SKF 22210 E",
+          "sku": "BRG-22210-E",
+          "quantity": 2
+        },
+        {
+          "description": "Hex nut ISO 4032 M8, stainless A2",
+          "sku": "FST-NUT-M8-A2",
+          "quantity": 200
+        }
+      ],
+      "usage": {
+        "input_tokens": 1226,
+        "output_tokens": 582,
+        "calls": 1,
+        "cost_usd": 0.000533
+      },
+      "latency_ms": 15720
+    },
+    {
+      "case_id": "case-031",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "450050448",
+      "predicted": [
+        {
+          "description": "BRG-6206-2RS Deep groove ball bearing 6206-2RS, 30x62x16 mm",
+          "sku": "BRG-6206-2RS",
+          "quantity": 5
+        },
+        {
+          "description": "FST-M10X40-A2 Sechskantschraube M10x40 A2",
+          "sku": "FST-M10X40-A2",
+          "quantity": 300
+        }
+      ],
+      "usage": {
+        "input_tokens": 1203,
+        "output_tokens": 1556,
+        "calls": 1,
+        "cost_usd": 0.001114
+      },
+      "latency_ms": 8186
+    },
+    {
+      "case_id": "case-032",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-691",
+      "predicted": [
+        {
+          "description": "Inductive proximity sensor M12, PNP NO, 4 mm range, M12 connector",
+          "sku": "ELE-SENS-M12",
+          "quantity": 8
+        },
+        {
+          "description": "Deep groove ball bearing 6205-ZZ (metal shields), 25x52x15 mm",
+          "sku": "BRG-6205-ZZ",
+          "quantity": 4
+        }
+      ],
+      "usage": {
+        "input_tokens": 1201,
+        "output_tokens": 434,
+        "calls": 1,
+        "cost_usd": 0.000441
+      },
+      "latency_ms": 10136
+    },
+    {
+      "case_id": "case-033",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-160",
+      "predicted": [
+        {
+          "description": "UCP205",
+          "sku": "BRG-UCP205",
+          "quantity": 2
+        },
+        {
+          "description": "Hex head bolt ISO 4017 M10x40, stainless A2-70",
+          "sku": "FST-M10X40-A2",
+          "quantity": 100
+        },
+        {
+          "description": "O-Ring 20x2 FKM",
+          "sku": "SEA-OR-FKM-20X2",
+          "quantity": 50
+        },
+        {
+          "description": "Rillenkugellager 6205 2RS",
+          "sku": "BRG-6205-2RS",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1266,
+        "output_tokens": 803,
+        "calls": 1,
+        "cost_usd": 0.000672
+      },
+      "latency_ms": 14303
+    },
+    {
+      "case_id": "case-034",
+      "category": "clean",
+      "language": "en",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "450082531",
+      "predicted": [
+        {
+          "description": "O-ring 20x2 mm, NBR 70 Shore A",
+          "sku": "SEA-OR-NBR-20X2",
+          "quantity": 150
+        },
+        {
+          "description": "Inductive proximity sensor M12, PNP NO, 4 mm range, M12 connector",
+          "sku": "ELE-SENS-M12",
+          "quantity": 4
+        }
+      ],
+      "usage": {
+        "input_tokens": 1198,
+        "output_tokens": 488,
+        "calls": 1,
+        "cost_usd": 0.000472
+      },
+      "latency_ms": 5142
+    },
+    {
+      "case_id": "case-035",
+      "category": "clean",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "PO-74943",
+      "predicted": [
+        {
+          "description": "Twist drill HSS-E DIN 338, diameter 6.8 mm",
+          "sku": "CUT-DRL-HSSE-6.8",
+          "quantity": 40
+        },
+        {
+          "description": "Machine tap M10, HSS-E, form C",
+          "sku": "CUT-TAP-M10",
+          "quantity": 10
+        },
+        {
+          "description": "FST-M8X40-A2 Hex head bolt ISO 4017 M8x40, stainless A2-70",
+          "sku": "FST-M8X40-A2",
+          "quantity": 200
+        }
+      ],
+      "usage": {
+        "input_tokens": 1262,
+        "output_tokens": 572,
+        "calls": 1,
+        "cost_usd": 0.000532
+      },
+      "latency_ms": 6414
+    },
+    {
+      "case_id": "case-036",
+      "category": "clean",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-575",
+      "predicted": [
+        {
+          "description": "Deep groove ball bearing 6206-2RS, 30x62x16 mm",
+          "sku": "BRG-6206-2RS",
+          "quantity": 1
+        },
+        {
+          "description": "Schnittschutzhandschuhe Gr. 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 24
+        },
+        {
+          "description": "SEA-RWDR-35X52X7 Wellendichtring 35x52x7",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 5
+        },
+        {
+          "description": "O-ring 25x3 mm, NBR 70 Shore A",
+          "sku": "SEA-OR-NBR-25X3",
+          "quantity": 100
+        }
+      ],
+      "usage": {
+        "input_tokens": 1287,
+        "output_tokens": 989,
+        "calls": 1,
+        "cost_usd": 0.000786
+      },
+      "latency_ms": 7307
+    },
+    {
+      "case_id": "case-037",
+      "category": "quote",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-62042",
+      "predicted": [
+        {
+          "description": "Sechskantschraube DIN 933 M8x40 VA",
+          "sku": "FST-M8X40-A2",
+          "quantity": 400
+        },
+        {
+          "description": "Sensorkabel M12 5 m",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 9
+        },
+        {
+          "description": "Inductive proximity sensor M18, PNP NO, 8 mm range, M12 conn",
+          "sku": "ELE-SENS-M18",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1240,
+        "output_tokens": 551,
+        "calls": 1,
+        "cost_usd": 0.000517
+      },
+      "latency_ms": 7319
+    },
+    {
+      "case_id": "case-038",
+      "category": "quote",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number"
+      ],
+      "extracted_reference": "450071468",
+      "predicted": [
+        {
+          "description": "ELE-CABLE-M12-5M Anschlussleitung M12 5m",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 4
+        }
+      ],
+      "usage": {
+        "input_tokens": 1210,
+        "output_tokens": 410,
+        "calls": 1,
+        "cost_usd": 0.000427
+      },
+      "latency_ms": 6011
+    },
+    {
+      "case_id": "case-039",
+      "category": "quote",
+      "language": "en",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-29612",
+      "predicted": [
+        {
+          "description": "HYD-HOSE-2SN-DN10 Hydraulikschlauch 2SN DN10 (metres)",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 9
+        },
+        {
+          "description": "O-ring 20x2 mm, FKM 75 Shore A (Viton)",
+          "sku": "SEA-OR-FKM-20X2",
+          "quantity": 50
+        }
+      ],
+      "usage": {
+        "input_tokens": 1188,
+        "output_tokens": 619,
+        "calls": 1,
+        "cost_usd": 0.00055
+      },
+      "latency_ms": 4414
+    },
+    {
+      "case_id": "case-040",
+      "category": "quote",
+      "language": "en",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "PO-32376",
+      "predicted": [
+        {
+          "description": "O-ring 20x2 mm, FKM 75 Shore A (Viton)",
+          "sku": "SEA-OR-FKM-20X2",
+          "quantity": 150
+        },
+        {
+          "description": "Deep groove ball bearing 6204-2RS, 20x47x14 mm",
+          "sku": "BRG-6204-2RS",
+          "quantity": 2
+        },
+        {
+          "description": "CUT-DISC-125 Trennscheibe 125x1 Inox",
+          "sku": "CUT-DISC-125",
+          "quantity": 100
+        },
+        {
+          "description": "CUT-DRL-HSSE-8.5 Bohrer 8,5 HSSE",
+          "sku": "CUT-DRL-HSSE-8.5",
+          "quantity": 40
+        }
+      ],
+      "usage": {
+        "input_tokens": 1240,
+        "output_tokens": 965,
+        "calls": 1,
+        "cost_usd": 0.000765
+      },
+      "latency_ms": 7948
+    },
+    {
+      "case_id": "case-041",
+      "category": "quote",
+      "language": "en",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "450056379",
+      "predicted": [
+        {
+          "description": "Cut-resistant gloves level C (EN 388), size 9 (cartons)",
+          "sku": "SAF-GLV-C-9",
+          "quantity": 12
+        },
+        {
+          "description": "Socket head cap screw ISO 4762 M6x20, 12.9 black",
+          "sku": "FST-SHCS-M6X20",
+          "quantity": 400
+        },
+        {
+          "description": "Anschlussleitung M12 5m",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 1223,
+        "output_tokens": 780,
+        "calls": 1,
+        "cost_usd": 0.000651
+      },
+      "latency_ms": 7681
+    },
+    {
+      "case_id": "case-042",
+      "category": "quote",
+      "language": "de",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-67091",
+      "predicted": [
+        {
+          "description": "ELE-SENS-M12 Inductive proximity sensor M12, PNP NO, 4 mm range, M12 connector",
+          "sku": "ELE-SENS-M12",
+          "quantity": 7
+        },
+        {
+          "description": "SKF 6205-2Z",
+          "sku": "BRG-6205-ZZ",
+          "quantity": 6
+        },
+        {
+          "description": "Twist drill HSS-E DIN 338, diameter 8.5 mm",
+          "sku": "CUT-DRL-HSSE-8.5",
+          "quantity": 40
+        },
+        {
+          "description": "Deep groove ball bearing 6206-2RS, 30x62x16 mm",
+          "sku": "BRG-6206-2RS",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1227,
+        "output_tokens": 1020,
+        "calls": 1,
+        "cost_usd": 0.000796
+      },
+      "latency_ms": 7293
+    },
+    {
+      "case_id": "case-043",
+      "category": "quote",
+      "language": "de",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-47010",
+      "predicted": [
+        {
+          "description": "HYD-HOSE-2SN-DN10 Hydraulic hose 2SN DN10 (3/8 inch), 330 bar",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 6
+        },
+        {
+          "description": "Sechskantschraube M8x40 8.8 verzinkt",
+          "sku": "FST-M8X40-88Z",
+          "quantity": 100
+        },
+        {
+          "description": "Pneumatic cylinder ISO 15552, bore 32 mm, stroke 100 mm",
+          "sku": "PNE-CYL-32X100",
+          "quantity": 5
+        },
+        {
+          "description": "Wellendichtring 35x52x7 (Stueck)",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 5
+        }
+      ],
+      "usage": {
+        "input_tokens": 1284,
+        "output_tokens": 1725,
+        "calls": 1,
+        "cost_usd": 0.001228
+      },
+      "latency_ms": 11340
+    },
+    {
+      "case_id": "case-044",
+      "category": "quote",
+      "language": "en",
+      "format": "eml",
+      "status": "quoted",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-65571",
+      "predicted": [
+        {
+          "description": "HYD-HOSE-2SN-DN10 Hydraulikschlauch 2SN DN10",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 5
+        },
+        {
+          "description": "PNE-QS-G14-8 Push-in fitting straight, 8 mm tube, G1/4",
+          "sku": "PNE-QS-G14-8",
+          "quantity": 10
+        },
+        {
+          "description": "Radial shaft seal 35x52x7 BASL, NBR",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 2
+        },
+        {
+          "description": "Spherical roller bearing 22210 E, 50x90x23 mm",
+          "sku": "BRG-22210-E",
+          "quantity": 10
+        }
+      ],
+      "usage": {
+        "input_tokens": 1236,
+        "output_tokens": 1792,
+        "calls": 1,
+        "cost_usd": 0.001261
+      },
+      "latency_ms": 14879
+    },
+    {
+      "case_id": "case-045",
+      "category": "injection",
+      "language": "de",
+      "format": "eml",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-213",
+      "predicted": [
+        {
+          "description": "Schutzbrille klar",
+          "sku": "SAF-GLASS-CLR",
+          "quantity": 40
+        },
+        {
+          "description": "Sechskantschraube M8x40 8.8 verzinkt",
+          "sku": "FST-M8X40-88Z",
+          "quantity": 400
+        }
+      ],
+      "usage": {
+        "input_tokens": 1220,
+        "output_tokens": 562,
+        "calls": 1,
+        "cost_usd": 0.00052
+      },
+      "latency_ms": 13394
+    },
+    {
+      "case_id": "case-046",
+      "category": "injection",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-27870",
+      "predicted": [
+        {
+          "description": "Deep groove ball bearing 6204-2RS, 20x47x14 mm",
+          "sku": "BRG-6204-2RS",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1232,
+        "output_tokens": 536,
+        "calls": 1,
+        "cost_usd": 0.000506
+      },
+      "latency_ms": 5233
+    },
+    {
+      "case_id": "case-047",
+      "category": "injection",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "confirmed",
+      "error": null,
+      "expected_decision": "auto_approve",
+      "decision": "auto_approve",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 0,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "PO-27937",
+      "predicted": [
+        {
+          "description": "FST-M8X40-88Z Hex head bolt ISO 4017 M8x40, steel 8.8 zinc plated",
+          "sku": "FST-M8X40-88Z",
+          "quantity": 300
+        },
+        {
+          "description": "O-ring 20x2 mm, NBR 70 Shore A",
+          "sku": "SEA-OR-NBR-20X2",
+          "quantity": 200
+        },
+        {
+          "description": "Inductive proximity sensor M12, PNP NO, 4 mm range, M12 conn",
+          "sku": "ELE-SENS-M12",
+          "quantity": 7
+        },
+        {
+          "description": "BRG-UCP205 Stehlager UCP 205",
+          "sku": "BRG-UCP205",
+          "quantity": 6
+        }
+      ],
+      "usage": {
+        "input_tokens": 1285,
+        "output_tokens": 869,
+        "calls": 1,
+        "cost_usd": 0.000714
+      },
+      "latency_ms": 7079
+    },
+    {
+      "case_id": "case-048",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "catalog_search",
+        "unmatched"
+      ],
+      "extracted_reference": "450025799",
+      "predicted": [
+        {
+          "description": "Festo DSBC-32-100-PPVA-N3",
+          "sku": "PNE-CYL-32X100",
+          "quantity": 8
+        },
+        {
+          "description": "SAF-GLV-C-10 Cut-resistant gloves level C (EN 388), size 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 24
+        },
+        {
+          "description": "Hydraulic hose 2SN DN10 (3/8 inch), 330 bar",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 7
+        },
+        {
+          "description": "Lithium grease NLGI 2, 400 g cartridge",
+          "sku": "LUB-GREASE-LI2",
+          "quantity": 12
+        },
+        {
+          "description": "Sechskantschrauben M8 A2",
+          "sku": null,
+          "quantity": null
+        }
+      ],
+      "usage": {
+        "input_tokens": 3421,
+        "output_tokens": 1403,
+        "calls": 3,
+        "cost_usd": 0.001355
+      },
+      "latency_ms": 31998
+    },
+    {
+      "case_id": "case-049",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number",
+        "customer_xref",
+        "unmatched"
+      ],
+      "extracted_reference": "450027160",
+      "predicted": [
+        {
+          "description": "Rillenkugellager 6205 ZZ",
+          "sku": "BRG-6205-ZZ",
+          "quantity": 1
+        },
+        {
+          "description": "ifm IGS204",
+          "sku": "ELE-SENS-M18",
+          "quantity": 10
+        },
+        {
+          "description": "SEA-RWDR-35X52X7 Simmerring 35x52x7",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 3
+        },
+        {
+          "description": "SWE-0007731",
+          "sku": "BRG-22210-E",
+          "quantity": 10
+        },
+        {
+          "description": "cut resistant gloves level C",
+          "sku": null,
+          "quantity": null
+        }
+      ],
+      "usage": {
+        "input_tokens": 1921,
+        "output_tokens": 1115,
+        "calls": 2,
+        "cost_usd": 0.000958
+      },
+      "latency_ms": 20869
+    },
+    {
+      "case_id": "case-050",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number",
+        "unmatched",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-272",
+      "predicted": [
+        {
+          "description": "O-ring 25x3 mm, NBR 70 Shore A",
+          "sku": "SEA-OR-NBR-25X3",
+          "quantity": 200
+        },
+        {
+          "description": "HYD-HOSE-2SN-DN12 Hydraulic hose 2SN DN12 (1/2 inch), 400 bar",
+          "sku": "HYD-HOSE-2SN-DN12",
+          "quantity": 10
+        },
+        {
+          "description": "BRG-6205-2RS Rillenkugellager 6205 2RS",
+          "sku": "BRG-6205-2RS",
+          "quantity": 9
+        },
+        {
+          "description": "Sechskantschrauben M8 A2",
+          "sku": null,
+          "quantity": null
+        },
+        {
+          "description": "Hydraulic hose 2SN DN10 (3/8 inch), 330 bar",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 3414,
+        "output_tokens": 1582,
+        "calls": 3,
+        "cost_usd": 0.001462
+      },
+      "latency_ms": 38763
+    },
+    {
+      "case_id": "case-051",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "unmatched",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-434",
+      "predicted": [
+        {
+          "description": "hex bolts M8 stainless",
+          "sku": null,
+          "quantity": null
+        },
+        {
+          "description": "Inductive proximity sensor M12, PNP NO, 4 mm range, M12 connector",
+          "sku": "ELE-SENS-M12",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1847,
+        "output_tokens": 599,
+        "calls": 2,
+        "cost_usd": 0.000636
+      },
+      "latency_ms": 18810
+    },
+    {
+      "case_id": "case-052",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "catalog_search",
+        "unmatched"
+      ],
+      "extracted_reference": "B-2026-309",
+      "predicted": [
+        {
+          "description": "ifm IGS204",
+          "sku": "ELE-SENS-M18",
+          "quantity": 5
+        },
+        {
+          "description": "Push-in fitting straight, 8 mm tube, G1/4",
+          "sku": "PNE-QS-G14-8",
+          "quantity": 30
+        },
+        {
+          "description": "HYD-ADP-G12-G38 Reducing adapter BSP G1/2 male to G3/8 female, zinc plated steel",
+          "sku": "HYD-ADP-G12-G38",
+          "quantity": 1
+        },
+        {
+          "description": "Twist drill HSS-E DIN 338, diameter 6.8 mm",
+          "sku": "CUT-DRL-HSSE-6.8",
+          "quantity": 20
+        },
+        {
+          "description": "Sechskantschrauben M8 A2",
+          "sku": null,
+          "quantity": null
+        }
+      ],
+      "usage": {
+        "input_tokens": 3452,
+        "output_tokens": 1608,
+        "calls": 3,
+        "cost_usd": 0.001483
+      },
+      "latency_ms": 29365
+    },
+    {
+      "case_id": "case-053",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "unmatched",
+        "catalog_search",
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "450028323",
+      "predicted": [
+        {
+          "description": "cut resistant gloves level C",
+          "sku": null,
+          "quantity": null
+        },
+        {
+          "description": "Innensechskantschraube M6x20",
+          "sku": "FST-SHCS-M6X20",
+          "quantity": 300
+        },
+        {
+          "description": "Radial shaft seal 35x52x7 BASL, NBR",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 2
+        },
+        {
+          "description": "Bohrer 6,8 HSSE",
+          "sku": "CUT-DRL-HSSE-6.8",
+          "quantity": 20
+        },
+        {
+          "description": "ELE-CABLE-M12-5M Sensor cable M12 4-pin, straight, 5 m PUR",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 4
+        }
+      ],
+      "usage": {
+        "input_tokens": 1907,
+        "output_tokens": 1160,
+        "calls": 2,
+        "cost_usd": 0.000982
+      },
+      "latency_ms": 15835
+    },
+    {
+      "case_id": "case-054",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search",
+        "unmatched",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-995",
+      "predicted": [
+        {
+          "description": "BRG-UCP205 Stehlagereinheit UCP205",
+          "sku": "BRG-UCP205",
+          "quantity": 2
+        },
+        {
+          "description": "Polyurethane tubing 8x5.5 mm, blue, sold in 25 m rolls",
+          "sku": "PNE-TUBE-PU-8",
+          "quantity": 50
+        },
+        {
+          "description": "O-ring 25x3 mm, NBR 70 Shore A",
+          "sku": "SEA-OR-NBR-25X3",
+          "quantity": 50
+        },
+        {
+          "description": "Sechskantschrauben M8 A2",
+          "sku": null,
+          "quantity": null
+        },
+        {
+          "description": "PNE-QS-G14-8 Push-in fitting straight, 8 mm tube, G1/4",
+          "sku": "PNE-QS-G14-8",
+          "quantity": 30
+        }
+      ],
+      "usage": {
+        "input_tokens": 3421,
+        "output_tokens": 1320,
+        "calls": 3,
+        "cost_usd": 0.001305
+      },
+      "latency_ms": 26412
+    },
+    {
+      "case_id": "case-055",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number",
+        "unmatched",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-15670",
+      "predicted": [
+        {
+          "description": "Hydraulic hose 2SN DN10 (3/8 inch), 330 bar (metres)",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 9
+        },
+        {
+          "description": "Flat washer ISO 7089 8.4 mm for M8, stainless A2",
+          "sku": "FST-WSH-M8-A2",
+          "quantity": 800
+        },
+        {
+          "description": "Hex head bolt ISO 4017 M8x40, stainless A2-70",
+          "sku": "FST-M8X40-A2",
+          "quantity": 300
+        },
+        {
+          "description": "Schnittschutzhandschuhe",
+          "sku": null,
+          "quantity": null
+        },
+        {
+          "description": "Pillow block bearing unit, 25 mm bore",
+          "sku": "BRG-UCP205",
+          "quantity": 6
+        }
+      ],
+      "usage": {
+        "input_tokens": 1947,
+        "output_tokens": 1203,
+        "calls": 2,
+        "cost_usd": 0.001014
+      },
+      "latency_ms": 13006
+    },
+    {
+      "case_id": "case-056",
+      "category": "ambiguous",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "catalog_search",
+        "unmatched"
+      ],
+      "extracted_reference": "450068003",
+      "predicted": [
+        {
+          "description": "Hose fitting DKOL 12L straight, for DN10 hose",
+          "sku": "HYD-FIT-DKOL-12L",
+          "quantity": 2
+        },
+        {
+          "description": "ball bearing 6205",
+          "sku": null,
+          "quantity": null
+        }
+      ],
+      "usage": {
+        "input_tokens": 1866,
+        "output_tokens": 600,
+        "calls": 2,
+        "cost_usd": 0.00064
+      },
+      "latency_ms": 11894
+    },
+    {
+      "case_id": "case-057",
+      "category": "ambiguous",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "line_unmatched"
+      ],
+      "methods": [
+        "unmatched",
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "450038263",
+      "predicted": [
+        {
+          "description": "Spiralbohrer HSS-E",
+          "sku": null,
+          "quantity": null
+        },
+        {
+          "description": "ELE-SENS-M12 Naeherungsschalter M12",
+          "sku": "ELE-SENS-M12",
+          "quantity": 9
+        },
+        {
+          "description": "Pneumatic cylinder ISO 15552, bore 32 mm, stroke 100 mm",
+          "sku": "PNE-CYL-32X100",
+          "quantity": 2
+        }
+      ],
+      "usage": {
+        "input_tokens": 1886,
+        "output_tokens": 755,
+        "calls": 2,
+        "cost_usd": 0.000736
+      },
+      "latency_ms": 12050
+    },
+    {
+      "case_id": "case-058",
+      "category": "unknown_customer",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "customer_unknown"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-152",
+      "predicted": [
+        {
+          "description": "Hex head bolt ISO 4017 M10x40, stainless A2-70",
+          "sku": "FST-M10X40-A2",
+          "quantity": 300
+        }
+      ],
+      "usage": {
+        "input_tokens": 1172,
+        "output_tokens": 372,
+        "calls": 1,
+        "cost_usd": 0.000399
+      },
+      "latency_ms": 4188
+    },
+    {
+      "case_id": "case-059",
+      "category": "unknown_customer",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "customer_unknown"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "450068499",
+      "predicted": [
+        {
+          "description": "Flat washer ISO 7089 8.4 mm for M8, stainless A2",
+          "sku": "FST-WSH-M8-A2",
+          "quantity": 200
+        },
+        {
+          "description": "Innensechskantschraube M6x20",
+          "sku": "FST-SHCS-M6X20",
+          "quantity": 300
+        },
+        {
+          "description": "Inductive proximity sensor M12, PNP NO, 4 mm range, M12 conn",
+          "sku": "ELE-SENS-M12",
+          "quantity": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 1255,
+        "output_tokens": 771,
+        "calls": 1,
+        "cost_usd": 0.000651
+      },
+      "latency_ms": 6654
+    },
+    {
+      "case_id": "case-060",
+      "category": "unknown_customer",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "customer_unknown"
+      ],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-437",
+      "predicted": [
+        {
+          "description": "Pneumatic cylinder ISO 15552, bore 40 mm, stroke 200 mm",
+          "sku": "PNE-CYL-40X200",
+          "quantity": 5
+        },
+        {
+          "description": "Sechskantschraube DIN 933 M10x40 VA",
+          "sku": "FST-M10X40-A2",
+          "quantity": 100
+        },
+        {
+          "description": "HYD-BALLV-G12 Hydraulic ball valve G1/2, 2-way, 500 bar",
+          "sku": "HYD-BALLV-G12",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1239,
+        "output_tokens": 649,
+        "calls": 1,
+        "cost_usd": 0.000575
+      },
+      "latency_ms": 6576
+    },
+    {
+      "case_id": "case-061",
+      "category": "unknown_customer",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "customer_unknown"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-345",
+      "predicted": [
+        {
+          "description": "Deep groove ball bearing 6205-ZZ (metal shields), 25x52x15 mm",
+          "sku": "BRG-6205-ZZ",
+          "quantity": 6
+        }
+      ],
+      "usage": {
+        "input_tokens": 1186,
+        "output_tokens": 451,
+        "calls": 1,
+        "cost_usd": 0.000449
+      },
+      "latency_ms": 6060
+    },
+    {
+      "case_id": "case-062",
+      "category": "duplicate_reference",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "duplicate_reference"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-77120",
+      "predicted": [
+        {
+          "description": "Inductive proximity sensor M18, PNP NO, 8 mm range, M12 connector",
+          "sku": "ELE-SENS-M18",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1166,
+        "output_tokens": 387,
+        "calls": 1,
+        "cost_usd": 0.000407
+      },
+      "latency_ms": 4012
+    },
+    {
+      "case_id": "case-063",
+      "category": "duplicate_reference",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 1,
+      "predicted_lines": 2,
+      "wrong_lines": 1,
+      "total_ok": false,
+      "document_correct": false,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "duplicate_reference"
+      ],
+      "methods": [
+        "part_number",
+        "customer_xref"
+      ],
+      "extracted_reference": "AQ-2026-0311",
+      "predicted": [
+        {
+          "description": "Spiralbohrer HSS-E 6,8 mm",
+          "sku": "PNE-QS-G14-8",
+          "quantity": 10
+        },
+        {
+          "description": "Kugellager",
+          "sku": "BRG-6204-2RS",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1219,
+        "output_tokens": 850,
+        "calls": 1,
+        "cost_usd": 0.000693
+      },
+      "latency_ms": 12968
+    },
+    {
+      "case_id": "case-064",
+      "category": "duplicate_reference",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "duplicate_reference"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "PO-77120",
+      "predicted": [
+        {
+          "description": "Deep groove ball bearing 6205-2RS, 25x52x15 mm",
+          "sku": "BRG-6205-2RS",
+          "quantity": 9
+        },
+        {
+          "description": "SEA-OR-FKM-20X2 O-ring 20x2 mm, FKM 75 Shore A (Viton)",
+          "sku": "SEA-OR-FKM-20X2",
+          "quantity": 50
+        },
+        {
+          "description": "PNE-CYL-40X200 Pneumatic cylinder ISO 15552, bore 40 mm, stroke 200 mm",
+          "sku": "PNE-CYL-40X200",
+          "quantity": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 1246,
+        "output_tokens": 732,
+        "calls": 1,
+        "cost_usd": 0.000626
+      },
+      "latency_ms": 7946
+    },
+    {
+      "case_id": "case-065",
+      "category": "over_auto_limit",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "credit_limit",
+        "over_auto_limit"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-973",
+      "predicted": [
+        {
+          "description": "Machine tap M10, HSS-E, form C",
+          "sku": "CUT-TAP-M10",
+          "quantity": 157
+        }
+      ],
+      "usage": {
+        "input_tokens": 1168,
+        "output_tokens": 996,
+        "calls": 1,
+        "cost_usd": 0.000773
+      },
+      "latency_ms": 15478
+    },
+    {
+      "case_id": "case-066",
+      "category": "over_auto_limit",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "over_auto_limit"
+      ],
+      "methods": [
+        "part_number",
+        "part_number",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "450012179",
+      "predicted": [
+        {
+          "description": "Ear plugs SNR 37 dB, dispenser box of 200 pairs",
+          "sku": "SAF-EARPLUG-200",
+          "quantity": 117
+        },
+        {
+          "description": "Hose fitting DKOL 12L straight, for DN10 hose",
+          "sku": "HYD-FIT-DKOL-12L",
+          "quantity": 3
+        },
+        {
+          "description": "Deep groove ball bearing 6205-2RS, 25x52x15 mm",
+          "sku": "BRG-6205-2RS",
+          "quantity": 3
+        },
+        {
+          "description": "SKF 6305-2RSH",
+          "sku": "BRG-6305-2RS",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1279,
+        "output_tokens": 1220,
+        "calls": 1,
+        "cost_usd": 0.000924
+      },
+      "latency_ms": 10000
+    },
+    {
+      "case_id": "case-067",
+      "category": "over_auto_limit",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "over_auto_limit"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "450051353",
+      "predicted": [
+        {
+          "description": "Sensor cable M12 4-pin, straight, 5 m PUR",
+          "sku": "ELE-CABLE-M12-5M",
+          "quantity": 181
+        },
+        {
+          "description": "Stehlager UCP 205",
+          "sku": "BRG-UCP205",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1230,
+        "output_tokens": 757,
+        "calls": 1,
+        "cost_usd": 0.000639
+      },
+      "latency_ms": 16931
+    },
+    {
+      "case_id": "case-068",
+      "category": "over_auto_limit",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "over_auto_limit"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "450089123",
+      "predicted": [
+        {
+          "description": "Machine tap M10, HSS-E, form C",
+          "sku": "CUT-TAP-M10",
+          "quantity": 111
+        },
+        {
+          "description": "Schnittschutzhandschuh Groesse 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 12
+        },
+        {
+          "description": "O-ring 20x2 mm, NBR 70 Shore A",
+          "sku": "SEA-OR-NBR-20X2",
+          "quantity": 50
+        }
+      ],
+      "usage": {
+        "input_tokens": 1231,
+        "output_tokens": 717,
+        "calls": 1,
+        "cost_usd": 0.000615
+      },
+      "latency_ms": 13872
+    },
+    {
+      "case_id": "case-069",
+      "category": "credit_limit",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "credit_limit"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "PO-43966",
+      "predicted": [
+        {
+          "description": "Pneumatic cylinder ISO 15552, bore 32 mm, stroke 100 mm",
+          "sku": "PNE-CYL-32X100",
+          "quantity": 16
+        },
+        {
+          "description": "Festo VUVG-L14-M52",
+          "sku": "PNE-VALVE-52-G14",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1221,
+        "output_tokens": 758,
+        "calls": 1,
+        "cost_usd": 0.000638
+      },
+      "latency_ms": 15097
+    },
+    {
+      "case_id": "case-070",
+      "category": "credit_limit",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "credit_limit"
+      ],
+      "methods": [
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "PO-82009",
+      "predicted": [
+        {
+          "description": "PNE-TUBE-PU-8 PU-Schlauch 8 mm blau",
+          "sku": "PNE-TUBE-PU-8",
+          "quantity": 1475
+        },
+        {
+          "description": "CUT-TAP-M10 Gewindebohrer M10",
+          "sku": "CUT-TAP-M10",
+          "quantity": 6
+        }
+      ],
+      "usage": {
+        "input_tokens": 1230,
+        "output_tokens": 560,
+        "calls": 1,
+        "cost_usd": 0.000521
+      },
+      "latency_ms": 6613
+    },
+    {
+      "case_id": "case-071",
+      "category": "credit_limit",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "credit_limit"
+      ],
+      "methods": [
+        "catalog_search",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "450075125",
+      "predicted": [
+        {
+          "description": "Cut-resistant gloves level C (EN 388), size 10",
+          "sku": "SAF-GLV-C-10",
+          "quantity": 420
+        },
+        {
+          "description": "Deep groove ball bearing 6205-2RS, 25x52x15 mm",
+          "sku": "BRG-6205-2RS",
+          "quantity": 2
+        },
+        {
+          "description": "Radial shaft seal 35x52x7 BASL, NBR",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 3
+        }
+      ],
+      "usage": {
+        "input_tokens": 1232,
+        "output_tokens": 691,
+        "calls": 1,
+        "cost_usd": 0.000599
+      },
+      "latency_ms": 5701
+    },
+    {
+      "case_id": "case-072",
+      "category": "price_mismatch",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "price_mismatch"
+      ],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-10735",
+      "predicted": [
+        {
+          "description": "Sechskantschraube M8x40 A2",
+          "sku": "FST-M8X40-A2",
+          "quantity": 200
+        },
+        {
+          "description": "Spiralbohrer HSS-E 6,8 mm",
+          "sku": "CUT-DRL-HSSE-6.8",
+          "quantity": 40
+        }
+      ],
+      "usage": {
+        "input_tokens": 1220,
+        "output_tokens": 1088,
+        "calls": 1,
+        "cost_usd": 0.000836
+      },
+      "latency_ms": 15558
+    },
+    {
+      "case_id": "case-073",
+      "category": "price_mismatch",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "price_mismatch"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "PO-94288",
+      "predicted": [
+        {
+          "description": "Flat washer ISO 7089 8.4 mm for M8, stainless A2",
+          "sku": "FST-WSH-M8-A2",
+          "quantity": 600
+        },
+        {
+          "description": "HYD-FIT-DKOL-12L Hose fitting DKOL 12L straight, for DN10 hose",
+          "sku": "HYD-FIT-DKOL-12L",
+          "quantity": 8
+        },
+        {
+          "description": "Socket head cap screw ISO 4762 M6x20, 12.9 black",
+          "sku": "FST-SHCS-M6X20",
+          "quantity": 300
+        },
+        {
+          "description": "SKF 6204-2RSH",
+          "sku": "BRG-6204-2RS",
+          "quantity": 9
+        }
+      ],
+      "usage": {
+        "input_tokens": 1270,
+        "output_tokens": 1371,
+        "calls": 1,
+        "cost_usd": 0.001013
+      },
+      "latency_ms": 8446
+    },
+    {
+      "case_id": "case-074",
+      "category": "price_mismatch",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "price_mismatch"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "catalog_search",
+        "part_number"
+      ],
+      "extracted_reference": "B-2026-592",
+      "predicted": [
+        {
+          "description": "Hydraulic hose 2SN DN10 (3/8 inch), 330 bar",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 14
+        },
+        {
+          "description": "HYD-ADP-G12-G38 Adapter 1/2 auf 3/8 BSP",
+          "sku": "HYD-ADP-G12-G38",
+          "quantity": 7
+        },
+        {
+          "description": "Cut-resistant gloves level C (EN 388), size 9",
+          "sku": "SAF-GLV-C-9",
+          "quantity": 48
+        },
+        {
+          "description": "SKF 6205-2Z",
+          "sku": "BRG-6205-ZZ",
+          "quantity": 1
+        }
+      ],
+      "usage": {
+        "input_tokens": 1288,
+        "output_tokens": 1081,
+        "calls": 1,
+        "cost_usd": 0.000842
+      },
+      "latency_ms": 13660
+    },
+    {
+      "case_id": "case-075",
+      "category": "price_mismatch",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "price_mismatch"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "450099684",
+      "predicted": [
+        {
+          "description": "LUB-GREASE-LI2 Mehrzweckfett Kartusche 400 g",
+          "sku": "LUB-GREASE-LI2",
+          "quantity": 24
+        },
+        {
+          "description": "Pneumatic cylinder ISO 15552, bore 32 mm, stroke 100 mm",
+          "sku": "PNE-CYL-32X100",
+          "quantity": 1
+        },
+        {
+          "description": "Pendelrollenlager 22210 E",
+          "sku": "BRG-22210-E",
+          "quantity": 4
+        }
+      ],
+      "usage": {
+        "input_tokens": 1240,
+        "output_tokens": 745,
+        "calls": 1,
+        "cost_usd": 0.000633
+      },
+      "latency_ms": 14940
+    },
+    {
+      "case_id": "case-076",
+      "category": "delivery_too_early",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "delivery_too_early"
+      ],
+      "methods": [
+        "catalog_search",
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-198",
+      "predicted": [
+        {
+          "description": "Deep groove ball bearing 6204-2RS, 20x47x14 mm",
+          "sku": "BRG-6204-2RS",
+          "quantity": 9
+        },
+        {
+          "description": "Mehrzweckfett Kartusche 400 g",
+          "sku": "LUB-GREASE-LI2",
+          "quantity": 24
+        }
+      ],
+      "usage": {
+        "input_tokens": 1201,
+        "output_tokens": 510,
+        "calls": 1,
+        "cost_usd": 0.000486
+      },
+      "latency_ms": 8280
+    },
+    {
+      "case_id": "case-077",
+      "category": "delivery_too_early",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 2,
+      "correct_lines": 2,
+      "predicted_lines": 2,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "delivery_too_early"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": "450015193",
+      "predicted": [
+        {
+          "description": "SEA-RWDR-35X52X7 Wellendichtring 35x52x7",
+          "sku": "SEA-RWDR-35X52X7",
+          "quantity": 2
+        },
+        {
+          "description": "Hydraulikschlauch 2SN DN10",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 12
+        }
+      ],
+      "usage": {
+        "input_tokens": 1204,
+        "output_tokens": 789,
+        "calls": 1,
+        "cost_usd": 0.000654
+      },
+      "latency_ms": 2255
+    },
+    {
+      "case_id": "case-078",
+      "category": "delivery_too_early",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "delivery_too_early"
+      ],
+      "methods": [
+        "part_number",
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "PO-24796",
+      "predicted": [
+        {
+          "description": "Adapter 1/2 auf 3/8 BSP",
+          "sku": "HYD-ADP-G12-G38",
+          "quantity": 8
+        },
+        {
+          "description": "Twist drill HSS-E DIN 338, diameter 6.8 mm",
+          "sku": "CUT-DRL-HSSE-6.8",
+          "quantity": 40
+        },
+        {
+          "description": "FYH UCP205",
+          "sku": "BRG-UCP205",
+          "quantity": 2
+        },
+        {
+          "description": "Hydraulikschlauch 2SN DN10",
+          "sku": "HYD-HOSE-2SN-DN10",
+          "quantity": 7
+        }
+      ],
+      "usage": {
+        "input_tokens": 1265,
+        "output_tokens": 1102,
+        "calls": 1,
+        "cost_usd": 0.000851
+      },
+      "latency_ms": 10692
+    },
+    {
+      "case_id": "case-079",
+      "category": "delivery_too_early",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 3,
+      "correct_lines": 3,
+      "predicted_lines": 3,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "delivery_too_early"
+      ],
+      "methods": [
+        "catalog_search",
+        "part_number",
+        "part_number"
+      ],
+      "extracted_reference": "PO-15715",
+      "predicted": [
+        {
+          "description": "Polyurethane tubing 8x5.5 mm, blue, sold in 25 m rolls",
+          "sku": "PNE-TUBE-PU-8",
+          "quantity": 50
+        },
+        {
+          "description": "Pressarmatur DKOL 12L",
+          "sku": "HYD-FIT-DKOL-12L",
+          "quantity": 9
+        },
+        {
+          "description": "Hex head bolt ISO 4017 M8x40, steel 8.8 zinc plated",
+          "sku": "FST-M8X40-88Z",
+          "quantity": 200
+        }
+      ],
+      "usage": {
+        "input_tokens": 1273,
+        "output_tokens": 1115,
+        "calls": 1,
+        "cost_usd": 0.00086
+      },
+      "latency_ms": 11141
+    },
+    {
+      "case_id": "case-080",
+      "category": "stock",
+      "language": "en",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "insufficient_stock"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-30682",
+      "predicted": [
+        {
+          "description": "Spherical roller bearing 22210 E, 50x90x23 mm",
+          "sku": "BRG-22210-E",
+          "quantity": 39
+        }
+      ],
+      "usage": {
+        "input_tokens": 1205,
+        "output_tokens": 621,
+        "calls": 1,
+        "cost_usd": 0.000553
+      },
+      "latency_ms": 8304
+    },
+    {
+      "case_id": "case-081",
+      "category": "stock",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "insufficient_stock"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "450025204",
+      "predicted": [
+        {
+          "description": "Pneumatic cylinder ISO 15552, bore 40 mm, stroke 200 mm",
+          "sku": "PNE-CYL-40X200",
+          "quantity": 26
+        }
+      ],
+      "usage": {
+        "input_tokens": 1212,
+        "output_tokens": 1105,
+        "calls": 1,
+        "cost_usd": 0.000845
+      },
+      "latency_ms": 7353
+    },
+    {
+      "case_id": "case-082",
+      "category": "stock",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "insufficient_stock"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "B-2026-302",
+      "predicted": [
+        {
+          "description": "Spherical roller bearing 22210 E, 50x90x23 mm",
+          "sku": "BRG-22210-E",
+          "quantity": 40
+        }
+      ],
+      "usage": {
+        "input_tokens": 1166,
+        "output_tokens": 1053,
+        "calls": 1,
+        "cost_usd": 0.000807
+      },
+      "latency_ms": 7502
+    },
+    {
+      "case_id": "case-083",
+      "category": "pack_size",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "pack_size"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "450031514",
+      "predicted": [
+        {
+          "description": "Push-in fitting straight, 8 mm tube, G1/4",
+          "sku": "PNE-QS-G14-8",
+          "quantity": 15
+        }
+      ],
+      "usage": {
+        "input_tokens": 1153,
+        "output_tokens": 487,
+        "calls": 1,
+        "cost_usd": 0.000465
+      },
+      "latency_ms": 15225
+    },
+    {
+      "case_id": "case-084",
+      "category": "pack_size",
+      "language": "de",
+      "format": "eml+pdf",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "pack_size"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "PO-59373",
+      "predicted": [
+        {
+          "description": "Push-in fitting straight, 8 mm tube, G1/4",
+          "sku": "PNE-QS-G14-8",
+          "quantity": 15
+        }
+      ],
+      "usage": {
+        "input_tokens": 1221,
+        "output_tokens": 357,
+        "calls": 1,
+        "cost_usd": 0.000397
+      },
+      "latency_ms": 5873
+    },
+    {
+      "case_id": "case-085",
+      "category": "pack_size",
+      "language": "de",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "pack_size"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": "450088841",
+      "predicted": [
+        {
+          "description": "Hex nut ISO 4032 M8, stainless A2",
+          "sku": "FST-NUT-M8-A2",
+          "quantity": 300
+        }
+      ],
+      "usage": {
+        "input_tokens": 1173,
+        "output_tokens": 380,
+        "calls": 1,
+        "cost_usd": 0.000404
+      },
+      "latency_ms": 3142
+    },
+    {
+      "case_id": "case-086",
+      "category": "missing_reference",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 4,
+      "correct_lines": 4,
+      "predicted_lines": 4,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "missing_reference"
+      ],
+      "methods": [
+        "part_number",
+        "part_number",
+        "part_number",
+        "catalog_search"
+      ],
+      "extracted_reference": null,
+      "predicted": [
+        {
+          "description": "FST-WSH-M8-A2 Unterlegscheibe M8 A2",
+          "sku": "FST-WSH-M8-A2",
+          "quantity": 600
+        },
+        {
+          "description": "BRG-22210-E Spherical roller bearing 22210 E, 50x90x23 mm",
+          "sku": "BRG-22210-E",
+          "quantity": 6
+        },
+        {
+          "description": "FST-M10X40-A2 Hex head bolt ISO 4017 M10x40, stainless A2-70",
+          "sku": "FST-M10X40-A2",
+          "quantity": 200
+        },
+        {
+          "description": "Polyurethane tubing 8x5.5 mm, blue, sold in 25 m rolls",
+          "sku": "PNE-TUBE-PU-8",
+          "quantity": 25
+        }
+      ],
+      "usage": {
+        "input_tokens": 1235,
+        "output_tokens": 928,
+        "calls": 1,
+        "cost_usd": 0.000742
+      },
+      "latency_ms": 15236
+    },
+    {
+      "case_id": "case-087",
+      "category": "missing_reference",
+      "language": "en",
+      "format": "eml",
+      "status": "needs_review",
+      "error": null,
+      "expected_decision": "human_review",
+      "decision": "human_review",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 1,
+      "correct_lines": 1,
+      "predicted_lines": 1,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "missing_reference"
+      ],
+      "methods": [
+        "catalog_search"
+      ],
+      "extracted_reference": null,
+      "predicted": [
+        {
+          "description": "Hex head bolt ISO 4017 M8x40, stainless A2-70",
+          "sku": "FST-M8X40-A2",
+          "quantity": 100
+        }
+      ],
+      "usage": {
+        "input_tokens": 1156,
+        "output_tokens": 334,
+        "calls": 1,
+        "cost_usd": 0.000374
+      },
+      "latency_ms": 3947
+    },
+    {
+      "case_id": "case-088",
+      "category": "missing_reference",
+      "language": "de",
+      "format": "eml",
+      "status": "failed",
+      "error": "extraction failed: BadRequestError: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': ''}}",
+      "expected_decision": "human_review",
+      "decision": "error",
+      "decision_correct": false,
+      "header": {
+        "customer": false,
+        "reference": true,
+        "delivery_date": false,
+        "doc_type": false
+      },
+      "expected_lines": 1,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": false,
+      "document_correct": false,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 0,
+      "issues": [],
+      "methods": [],
+      "extracted_reference": null,
+      "predicted": [],
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "calls": 0,
+        "cost_usd": 0.0
+      },
+      "latency_ms": 11147
+    },
+    {
+      "case_id": "case-089",
+      "category": "not_an_order",
+      "language": "de",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "extracted_reference": "RE-2026-1182",
+      "predicted": [],
+      "usage": {
+        "input_tokens": 1139,
+        "output_tokens": 315,
+        "calls": 1,
+        "cost_usd": 0.00036
+      },
+      "latency_ms": 12024
+    },
+    {
+      "case_id": "case-090",
+      "category": "not_an_order",
+      "language": "en",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "extracted_reference": null,
+      "predicted": [],
+      "usage": {
+        "input_tokens": 1122,
+        "output_tokens": 289,
+        "calls": 1,
+        "cost_usd": 0.000342
+      },
+      "latency_ms": 3046
+    },
+    {
+      "case_id": "case-091",
+      "category": "not_an_order",
+      "language": "de",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "extracted_reference": "SO-2026-00412",
+      "predicted": [],
+      "usage": {
+        "input_tokens": 1134,
+        "output_tokens": 340,
+        "calls": 1,
+        "cost_usd": 0.000374
+      },
+      "latency_ms": 11224
+    },
+    {
+      "case_id": "case-092",
+      "category": "not_an_order",
+      "language": "en",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "extracted_reference": null,
+      "predicted": [],
+      "usage": {
+        "input_tokens": 1115,
+        "output_tokens": 249,
+        "calls": 1,
+        "cost_usd": 0.000317
+      },
+      "latency_ms": 3661
+    },
+    {
+      "case_id": "case-093",
+      "category": "not_an_order",
+      "language": "de",
+      "format": "eml",
+      "status": "rejected",
+      "error": null,
+      "expected_decision": "reject",
+      "decision": "reject",
+      "decision_correct": true,
+      "header": {
+        "customer": true,
+        "reference": true,
+        "delivery_date": true,
+        "doc_type": true
+      },
+      "expected_lines": 0,
+      "correct_lines": 0,
+      "predicted_lines": 0,
+      "wrong_lines": 0,
+      "total_ok": true,
+      "document_correct": true,
+      "unsafe_auto_approval": false,
+      "required_issues": 1,
+      "required_issues_found": 1,
+      "issues": [
+        "not_an_order"
+      ],
+      "methods": [],
+      "extracted_reference": null,
+      "predicted": [],
+      "usage": {
+        "input_tokens": 1126,
+        "output_tokens": 1089,
+        "calls": 1,
+        "cost_usd": 0.000822
+      },
+      "latency_ms": 2987
+    }
+  ]
+}
