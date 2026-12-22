@@ -61,7 +61,7 @@ python -m data.generate_dataset
 python evaluate.py --name my-run
 ```
 
-[`evals/order_agent.agent.yaml`](evals/order_agent.agent.yaml) holds 8 behaviour checks run with [agentci](https://github.com/sidd-24/agent-regression-ci), my small regression-testing tool. A GitHub workflow runs them on pull requests that touch the agent and comments any regressions.
+[`evals/order_agent.agent.yaml`](evals/order_agent.agent.yaml) holds 8 behaviour checks run with [agentci](https://github.com/sidd-24/agent-regression-ci), my small regression-testing tool. A GitHub workflow runs them on pull requests that touch the agent, compares the result with the committed baseline (`evals/baseline.json`) and comments any regressions. The baseline was recorded on 22 Dec 2026 with Groq `openai/gpt-oss-120b`: 8 scenarios × 3 runs, 24 of 24 passed, for $0.015 in agent calls.
 
 ## How I built this
 
