@@ -86,9 +86,44 @@ def test_reviewer_rejection_writes_nothing(tmp_path, erp_path):
         run(agent.decide(result["thread_id"], True, "anna"))      # already decided
 
 
-def test_failed_extraction_is_reported_not_booked(tmp_path, erp_path):
-    result = run(make_agent(tmp_path, erp_path, StubLLM(order(), fail=True)).submit(DOCUMENT, today=TODAY))
+def test_failed_extraction_waits_in_the_queue_until_it_is_rejected(tmp_path, erp_path):
+    agent = make_agent(tmp_path, erp_path, StubLLM(order(), fail=True))
+    result = run(agent.submit(DOCUMENT, today=TODAY))
     assert result["status"] == "failed" and "model unavailable" in result["error"]
+    assert [r["thread_id"] for r in agent.review_queue()] == [result["thread_id"]]
+    with pytest.raises(ReviewError, match="could not be read"):
+        run(agent.decide(result["thread_id"], True, "anna"))
+    assert run(agent.decide(result["thread_id"], False, "anna"))["status"] == "rejected"
+    assert agent.review_queue() == []
+
+
+@pytest.mark.parametrize("tools_factory", [stub_tools, mcp_erp_tools])
+def test_resolver_outage_sends_the_line_to_review(tmp_path, erp_path, tools_factory):
+    class NoResolver(StubLLM):
+        async def run_tools(self, *args, **kwargs):
+            raise RuntimeError("rate limit")
+
+    llm = NoResolver(order(line(1, "ball bearing 6205", 4)))
+    agent = OrderAgent(llm, erp_path, tmp_path / "runs.db", InMemorySaver(), tools_factory=tools_factory)
+    result = run(agent.submit(DOCUMENT, today=TODAY))
+    assert result["status"] == "needs_review"
+    assert result["proposal"]["lines"][0]["agent_reason"] == "agent failed: RuntimeError: rate limit"
+    assert [r["thread_id"] for r in agent.review_queue()] == [result["thread_id"]]
+
+
+def test_duplicate_order_cannot_be_approved_but_rejected(tmp_path, erp_path):
+    agent = make_agent(tmp_path, erp_path, StubLLM(order(line(1, "SKF 6205-2RSH", 4), reference="4500018832")))
+    result = run(agent.submit(DOCUMENT, today=TODAY))
+    with pytest.raises(ReviewError, match="already booked as SO-2026-00412"):
+        run(agent.decide(result["thread_id"], True, "anna"))
+    assert run(agent.decide(result["thread_id"], False, "anna"))["status"] == "rejected"
+
+
+def test_document_without_sender_is_not_booked(tmp_path, erp_path):
+    agent = make_agent(tmp_path, erp_path, StubLLM(order(line(1, "SKF 6205-2RSH", 4), name="Kranbau Weser GmbH")))
+    result = run(agent.submit(DOCUMENT.model_copy(update={"sender": None}), today=TODAY))
+    assert result["status"] == "needs_review"
+    assert [i["code"] for i in result["proposal"]["issues"]] == ["customer_not_verified"]
 
 
 def test_unknown_customer_cannot_be_approved(tmp_path, erp_path):

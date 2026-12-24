@@ -35,6 +35,13 @@ CONFLICT_FAMILIES = [
 PACK_UNITS = {"box", "boxes", "pack", "packs", "pkg", "package", "packages", "ve", "vpe", "karton", "kartons",
               "packung", "packungen", "carton", "cartons", "roll", "rolls", "rolle", "rollen", "pak"}
 
+# How customers write our base units (compacted, so "Stück" is "stck")
+BASE_UNITS = {
+    "pc": {"pc", "pcs", "piece", "pieces", "ea", "each", "unit", "units", "st", "stk", "stck", "stcke", "stueck", "stuecke"},
+    "m": {"m", "mtr", "meter", "meters", "metre", "metres", "lfm"},
+    "pair": {"pair", "pairs", "pr", "prs", "paar", "paare"},
+}
+
 
 def normalize(text: str) -> str:
     text = text.lower().replace("×", "x").replace("ø", " ")
@@ -56,6 +63,15 @@ def spec_tokens(text: str) -> set[str]:
             if re.fullmatch(r"m\d.*", token):
                 tokens.add(token[1:])                                  # m8x40 also matches 8x40
     return tokens
+
+
+def contains_article_number(text: str, key: str) -> bool:
+    """
+    Whether text contains the compacted article number, whatever separators it is written with.
+    It must end there: FST-SHCS-M6X20 is not part of FST-SHCS-M6X200.
+    """
+    pattern = "[^a-z0-9]*".join(map(re.escape, key))
+    return re.search(rf"(?<![a-z0-9]){pattern}(?![a-z0-9]|[.,]\d)", text.lower()) is not None
 
 
 def words(text: str) -> set[str]:
@@ -123,6 +139,13 @@ def base_quantity(quantity: float, unit: str | None, product: dict) -> float:
     return quantity
 
 
+def unit_fits(unit: str | None, product: dict) -> bool:
+    """False when the ordered unit cannot be converted, e.g. rolls of a hose that is sold by the metre."""
+    if not unit:
+        return True
+    return compact(unit) in BASE_UNITS[product["unit"]] or (compact(unit) in PACK_UNITS and product["pack_size"] > 1)
+
+
 def match_line(line: ExtractedLine, products: list[dict], xref: dict[str, str]) -> MatchedLine:
     """
     xref maps the customer's article numbers (compacted) to our SKUs.
@@ -147,11 +170,11 @@ def match_line(line: ExtractedLine, products: list[dict], xref: dict[str, str]) 
             return accept(xref[compact(reference)], "customer_xref", 1.0)
 
     # 2. Our SKU or the manufacturer part number, as a field or inside the description
-    haystack = compact(" ".join(filter(None, [line.customer_sku, line.manufacturer_part, line.description])))
+    haystack = " ".join(filter(None, [line.customer_sku, line.manufacturer_part, line.description]))
     fields = {compact(line.customer_sku), compact(line.manufacturer_part)} - {""}
     for product in products:
         for key in (compact(product["sku"]), compact(product["manufacturer_part"])):
-            if key and (key in fields or (len(key) >= 8 and key in haystack)):
+            if key and (key in fields or (len(key) >= 8 and contains_article_number(haystack, key))):
                 return accept(product["sku"], "part_number", 0.98)
 
     # 3. The customer copied our catalog text: an exact name or alias, or a unique prefix of

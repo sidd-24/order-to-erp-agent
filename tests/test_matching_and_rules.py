@@ -40,6 +40,13 @@ def test_our_sku_inside_the_description(products):
     assert result.sku == "FST-M8X50-A2"
 
 
+@pytest.mark.parametrize("field", ["description", "manufacturer_part"])
+def test_article_number_that_only_starts_like_ours_is_not_matched(products, field):
+    text = {"description": "Zylinderschraube", field: "FST-SHCS-M6X200"}      # we only have M6X20
+    result = match_line(line(1, quantity=100, **text), products, {})
+    assert result.sku is None
+
+
 @pytest.mark.parametrize("query, sku", [
     ("Sechskantschraube DIN 933 M8 x 40 VA", "FST-M8X40-A2"),
     ("Sechskantschraube M8x50 A2", "FST-M8X50-A2"),
@@ -103,6 +110,11 @@ def test_pack_unit_on_a_single_piece_product_is_not_multiplied(products):
     ("Lieferung bis 20.11.2026", date(2026, 11, 20)),
     ("24.11.26", date(2026, 11, 24)),
     ("Requested delivery date: 2026-12-01", date(2026, 12, 1)),
+    ("KW 48-49", date(2026, 11, 27)),       # a range, not the year 2049
+    ("KW 48/49", date(2026, 11, 27)),
+    ("KW 26/27", date(2027, 7, 2)),         # also a range; week 26 has passed, so next year
+    ("KW 10/27", date(2027, 3, 12)),        # a year
+    ("KW 48/26", date(2026, 11, 27)),
     ("asap", None),
     (None, None),
     ("31.02.2026", None),
@@ -141,10 +153,16 @@ def test_clean_order_is_auto_approved_with_agreement_and_discount_prices(db):
     (order(line(1, "ball bearing 6205", 4)), "C001", "line_unmatched"),
     (order(line(1, "FST-M8X40-A2", 150)), "C001", "pack_size"),
     (order(line(1, "HYD-HOSE-2SN-DN12", 3, unit="m")), "C001", "below_moq"),
+    (order(line(1, "HYD-HOSE-2SN-DN12", 0.4, unit="m")), "C001", "quantity_invalid"),      # would be booked as 0
+    (order(line(1, "HYD-HOSE-2SN-DN12", 12.5, unit="m")), "C001", "quantity_invalid"),     # would be booked as 12
+    (order(line(1, "HYD-HOSE-2SN-DN12", 10, unit="Rollen")), "C001", "unit_mismatch"),
+    (order(line(1, "SAF-EARPLUG-200", 100, unit="Paar")), "C001", "unit_mismatch"),        # sold per box of 200 pairs
     (order(line(1, "SKF 22210 E", 30)), "C005", "insufficient_stock"),
+    (order(line(1, "SKF 6205-2RSH", 300), line(2, "SKF 6205-2RSH", 300)), "C001", "insufficient_stock"),   # 420 in stock
     (order(line(1, "SKF 6205-2RSH", 4, price=5.00)), "C001", "price_mismatch"),
     (order(line(1, "SKF 6205-2RSH", 4), reference=None), "C001", "missing_reference"),
     (order(line(1, "SKF 6205-2RSH", 4), reference="4500018832"), "C001", "duplicate_reference"),
+    (order(line(1, "SKF 6205-2RSH", 4), reference="4500 018832"), "C001", "duplicate_reference"),
     (order(line(1, "SKF 6205-2RSH", 700)), "C001", "over_auto_limit"),
     (order(line(1, "Festo DSBC-32-100-PPVA-N3", 18)), "C003", "credit_limit"),
     (order(line(1, "SKF 6205-2RSH", 4), delivery="2026-11-04"), "C001", "delivery_too_early"),
@@ -187,6 +205,26 @@ def test_identifiers_must_appear_in_the_document(db):
     misread = evaluate(db, extracted, customer, lines, TODAY, "Bestellung 4500099998\n10 x KW-100234\n3 VE Schrauben")
     assert codes(misread) == {"reference_not_in_document", "identifier_not_in_document"}
     assert [i.line_no for i in misread.issues if i.code == "identifier_not_in_document"] == [2]
+
+
+@pytest.mark.parametrize("quantity, text, found", [
+    (4, "4 Stk SKF 6205-2RSH", True),
+    (40, "4 Stk SKF 6205-2RSH", False),
+    (1000, "1.000 Stk SKF 6205-2RSH", True),
+    (1000, "1,000 pcs SKF 6205-2RSH", True),
+])
+def test_quantity_must_appear_in_the_document(db, quantity, text, found):
+    extracted = order(line(1, "SKF 6205-2RSH", quantity))
+    proposal = evaluate(db, extracted, repository.get_customer(db, "C001"), matched(db, "C001", *extracted.lines), TODAY,
+                        f"Bestellung 4500099999\n{text}")
+    assert ("quantity_not_in_document" not in codes(proposal)) == found
+
+
+def test_customer_named_only_in_the_document_goes_to_review(db):
+    extracted = order(line(1, "SKF 6205-2RSH", 4), name="Kranbau Weser GmbH")
+    proposal = evaluate(db, extracted, repository.get_customer(db, "C001"), matched(db, "C001", *extracted.lines), TODAY,
+                        sender_known=False)
+    assert codes(proposal) == {"customer_not_verified"} and proposal.decision == "human_review"
 
 
 def test_part_number_on_the_wrong_description_goes_to_review(db):
