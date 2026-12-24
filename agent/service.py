@@ -73,11 +73,16 @@ class OrderAgent:
             raise ReviewError(f"Run {thread_id} is not waiting for review (status {snapshot.values.get('status')})")
         overrides = {str(k): v for k, v in (overrides or {}).items() if v}
         if approve:
+            if not snapshot.values.get("proposal"):
+                raise ReviewError("Cannot approve: the document could not be read. Reject it and submit it again or enter it by hand.")
             proposal = Proposal.model_validate(snapshot.values["proposal"])
             line_numbers = {str(l.line_no) for l in proposal.lines}
             if unknown := set(overrides) - line_numbers:
                 raise ReviewError(f"No such lines: {sorted(unknown)}")
             with open_db(self.erp_path, read_only=True) as connection:
+                if proposal.doc_type == "order" and proposal.customer_id and proposal.customer_reference:
+                    if existing := repository.order_with_reference(connection, proposal.customer_id, proposal.customer_reference):
+                        raise ReviewError(f"Cannot approve: PO {proposal.customer_reference} is already booked as {existing}. Reject it.")
                 for line_no, sku in overrides.items():
                     if repository.get_product(connection, sku) is None:
                         raise ReviewError(f"Unknown SKU {sku} for line {line_no}")
@@ -129,6 +134,7 @@ class OrderAgent:
                 "WHERE thread_id=?", row)
 
     def review_queue(self) -> list[dict]:
+        """Runs waiting for a person, including documents the LLM could not read (status failed)."""
         with self._runs() as connection:
-            rows = connection.execute("SELECT * FROM runs WHERE status = 'needs_review' ORDER BY created_at").fetchall()
+            rows = connection.execute("SELECT * FROM runs WHERE status IN ('needs_review', 'failed') ORDER BY created_at").fetchall()
         return [{**dict(r), "issues": json.loads(r["issues"] or "[]")} for r in rows]

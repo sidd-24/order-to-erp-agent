@@ -86,11 +86,13 @@ def credit_exposure(connection: sqlite3.Connection, customer_id: str) -> float:
 
 
 def order_with_reference(connection: sqlite3.Connection, customer_id: str, reference: str) -> str | None:
-    row = connection.execute(
-        "SELECT doc_id FROM sales_documents WHERE customer_id = ? AND customer_reference = ? AND doc_type = 'order'",
-        (customer_id, reference.strip()),
-    ).fetchone()
-    return row["doc_id"] if row else None
+    """The order already booked under this PO number; "PO 77120" and "PO-77120" are the same number."""
+    from intake.matching import compact
+
+    rows = connection.execute(
+        "SELECT doc_id, customer_reference FROM sales_documents "
+        "WHERE customer_id = ? AND doc_type = 'order' AND customer_reference IS NOT NULL", (customer_id,))
+    return next((r["doc_id"] for r in rows if compact(r["customer_reference"]) == compact(reference)), None)
 
 
 # ─── Writes ────────────────────────────────────────────────────────────────────

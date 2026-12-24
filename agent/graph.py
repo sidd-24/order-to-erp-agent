@@ -5,6 +5,8 @@ The order intake workflow as a LangGraph state machine:
                                              ├─► review ─► commit       (human approves; graph pauses here)
                                              └─► reject
 
+A document the LLM could not read goes straight from extract to review, so it is not lost.
+
 Only `extract` and `resolve` use an LLM. Matching, pricing and the approval rules are
 deterministic, and `commit` is the only step that writes to the ERP. The review step
 uses LangGraph's interrupt(), so a pending order survives a restart when the graph
@@ -127,11 +129,18 @@ def build_graph(llm: LLM, erp_path: Path, tools_factory: Callable = mcp_erp_tool
         with open_db(erp_path) as connection:
             products = {p["sku"]: p for p in repository.products(connection)}
         resolved, tool_calls = {}, []
-        async with tools_factory(erp_path) as (tools, call):
+        try:
+            async with tools_factory(erp_path) as (tools, call):
+                for line in open_lines:
+                    new_line, calls = await resolve_line(llm, line, customer_skus.get(line.line_no), products, tools, call, span.usage)
+                    resolved[line.line_no] = new_line
+                    tool_calls.extend({"line_no": line.line_no, **c} for c in calls)
+        except Exception as exc:    # LLM or MCP server down: the open lines go to a person
+            while isinstance(exc, ExceptionGroup):      # the MCP client wraps errors in task groups
+                exc = exc.exceptions[0]
+            reason = f"agent failed: {type(exc).__name__}: {exc}"[:300]
             for line in open_lines:
-                new_line, calls = await resolve_line(llm, line, customer_skus.get(line.line_no), products, tools, call, span.usage)
-                resolved[line.line_no] = new_line
-                tool_calls.extend({"line_no": line.line_no, **c} for c in calls)
+                resolved.setdefault(line.line_no, line.model_copy(update={"agent_reason": reason}))
         lines = [resolved.get(l.line_no, l) for l in lines]
         return {"lines": [l.model_dump() for l in lines],
                 **span.close(state, resolved=sum(1 for l in resolved.values() if l.sku), tool_calls=tool_calls)}
@@ -144,14 +153,14 @@ def build_graph(llm: LLM, erp_path: Path, tools_factory: Callable = mcp_erp_tool
         source_text = f"{document.get('subject') or ''}\n{document['text']}"
         with open_db(erp_path) as connection:
             proposal = evaluate(connection, extracted, state.get("customer"), lines, date.fromisoformat(state["today"]),
-                                source_text)
+                                source_text, sender_known=bool(document.get("sender")))
         status = {"auto_approve": "processing", "human_review": "needs_review", "reject": "rejected"}[proposal.decision]
         return {"proposal": proposal.model_dump(), "status": status,
                 **span.close(state, decision=proposal.decision, issues=[i.code for i in proposal.issues])}
 
     async def review(state: OrderState) -> dict:
         # Pauses the graph until a reviewer resumes it with Command(resume={...})
-        decision = interrupt({"proposal": state["proposal"]})
+        decision = interrupt({"proposal": state.get("proposal")})
         span = Span("review", llm)
         reviewer = str(decision.get("reviewer") or "reviewer")
         if not decision.get("approve"):
@@ -182,7 +191,7 @@ def build_graph(llm: LLM, erp_path: Path, tools_factory: Callable = mcp_erp_tool
         return {"status": "rejected", **span.close(state)}
 
     def after_extract(state: OrderState) -> str:
-        return END if state.get("status") == "failed" else "match"
+        return "review" if state.get("status") == "failed" else "match"
 
     def route(state: OrderState) -> str:
         return {"auto_approve": "commit", "human_review": "review", "reject": "reject"}[state["proposal"]["decision"]]
@@ -195,7 +204,7 @@ def build_graph(llm: LLM, erp_path: Path, tools_factory: Callable = mcp_erp_tool
                        ("review", review), ("commit", commit), ("reject", reject)]:
         graph.add_node(name, node)
     graph.add_edge(START, "extract")
-    graph.add_conditional_edges("extract", after_extract, ["match", END])
+    graph.add_conditional_edges("extract", after_extract, ["match", "review"])
     graph.add_edge("match", "resolve")
     graph.add_edge("resolve", "validate")
     graph.add_conditional_edges("validate", route, ["commit", "review", "reject"])
