@@ -122,7 +122,7 @@ app/api.py    FastAPI
 data/         dataset generator and the 93 test documents
 evaluate.py   scoring
 evals/        agentci regression scenarios
-tests/        95 tests, no API key needed
+tests/        99 tests, no API key needed
 ```
  
 ## Limitations

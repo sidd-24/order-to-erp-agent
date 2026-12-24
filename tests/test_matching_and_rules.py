@@ -173,6 +173,16 @@ def test_each_rule_sends_the_document_to_review(db, extracted, customer_id, code
     assert code in codes(proposal) and proposal.decision == "human_review"
 
 
+@pytest.mark.parametrize("reference, existing", [
+    ("PO-77120", "SO-2026-00415"),
+    ("po 77120", "SO-2026-00415"),
+    ("77120", "SO-2026-00415"),         # the same number without "PO"
+    ("B-77120", None),                  # other prefixes can be different orders
+])
+def test_duplicate_po_is_found_however_it_is_written(db, reference, existing):
+    assert repository.order_with_reference(db, "C005", reference) == existing
+
+
 def test_price_within_tolerance_passes(db):
     assert "price_mismatch" not in codes(run_rules(db, order(line(1, "SKF 6205-2RSH", 4, price=7.27))))
 

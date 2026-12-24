@@ -1,5 +1,6 @@
 """Queries and writes against the mock ERP. Plain SQL, no LLM involved."""
 import json
+import re
 import sqlite3
 from datetime import datetime
 
@@ -86,13 +87,16 @@ def credit_exposure(connection: sqlite3.Connection, customer_id: str) -> float:
 
 
 def order_with_reference(connection: sqlite3.Connection, customer_id: str, reference: str) -> str | None:
-    """The order already booked under this PO number; "PO 77120" and "PO-77120" are the same number."""
+    """The order already booked under this PO number; "PO-77120", "PO 77120" and "77120" are the same."""
     from intake.matching import compact
+
+    def number(text: str) -> str:
+        return re.sub(r"^po(?=\d)", "", compact(text))
 
     rows = connection.execute(
         "SELECT doc_id, customer_reference FROM sales_documents "
         "WHERE customer_id = ? AND doc_type = 'order' AND customer_reference IS NOT NULL", (customer_id,))
-    return next((r["doc_id"] for r in rows if compact(r["customer_reference"]) == compact(reference)), None)
+    return next((r["doc_id"] for r in rows if number(r["customer_reference"]) == number(reference)), None)
 
 
 # ─── Writes ────────────────────────────────────────────────────────────────────
