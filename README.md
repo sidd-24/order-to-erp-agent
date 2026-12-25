@@ -6,6 +6,8 @@ An LLM agent that turns customer order e-mails and PDF purchase orders (German a
 
 Industrial distributors still get most orders by e-mail, and someone in the back office types them into the ERP line by line. The goal here was to automate that without ever letting the model book something wrong on its own.
 
+![Two order e-mails and their results: one order is booked automatically, the other waits for a person because 15 pieces do not fit packs of 10](docs/order-example.png)
+
 ## Results
 
 93 test documents, Groq `openai/gpt-oss-120b`. The second run adds the fixes described under [How I built this](#how-i-built-this).
